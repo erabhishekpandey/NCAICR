@@ -1,5 +1,7 @@
 # NCAICR website
 
+> **New website:** the version with the admin panel, farming tools and application forms is in [`web/`](web/README.md). The pages described below are the older, fixed website.
+
 Nepal Center for Agricultural Innovation and Climate Resilience
 
 This folder contains a ready-to-serve static website. Its 25 pages have separate URLs, a shared navigation layout and a common footer. All page content, images, fonts, video and PDFs are local. JavaScript handles interactive controls such as the mobile menu, gallery, map and email drafts.

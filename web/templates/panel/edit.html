@@ -1,0 +1,4 @@
+{% extends "panel/base.html" %}
+{% block title %}{% if item %}Edit{% else %}Add{% endif %} {{ section.one }}{% endblock %}
+{% block main %}<a class="crumb" href="{% url 'panel_list' section.key %}">{{ section.title }}</a><div class="head"><h1>{% if item %}Edit {{ section.one }}{% else %}Add {{ section.one }}{% endif %}</h1>{% if link %}<a href="{{ link }}">View on the website</a>{% endif %}</div>
+<form class="box form" method="post" enctype="multipart/form-data" data-guard>{% include "panel/_form.html" %}<div class="wide actions"><button class="btn">Save</button><a href="{% url 'panel_list' section.key %}">Cancel</a>{% if item %}<a class="danger" href="{% url 'panel_delete' section.key item.pk %}">Delete</a>{% endif %}</div></form>{% endblock %}

@@ -1,0 +1,60 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}{{ site.short_name }}{% endblock %} | {{ site.short_name }}</title>
+<meta name="description" content="{% block description %}{{ site.name }}. {{ site.address }}.{% endblock %}">
+<meta property="og:title" content="{% block og_title %}{{ site.name }}{% endblock %}">
+<meta property="og:site_name" content="{{ site.short_name }}">
+<meta property="og:image" content="{% block og_image %}{{ request.scheme }}://{{ request.get_host }}{% static 'emblem.png' %}{% endblock %}">
+<meta name="theme-color" content="#0d3b25">
+<link rel="icon" href="{% static 'favicon.png' %}">
+<link rel="stylesheet" href="{% static 'site.css' %}">
+<script defer src="{% static 'site.js' %}"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{% if site.notice %}<div class="notice">{% if site.notice_link %}<a href="{{ site.notice_link }}">{{ site.notice }}</a>{% else %}{{ site.notice }}{% endif %}</div>{% endif %}
+<header class="top"><div class="wrap">
+  <a class="brand" href="{% url 'home' %}"><img src="{% static 'emblem.png' %}" alt="" width="52" height="52">{{ site.short_name }}</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Main">
+    {% with p=request.path %}
+    <a href="{% url 'about' %}"{% if p == '/about/' %} aria-current="page"{% endif %}>About</a>
+    <a href="{% url 'team' %}"{% if p == '/team/' %} aria-current="page"{% endif %}>Team</a>
+    <a href="{% url 'projects' %}"{% if p|slice:':10' == '/projects/' %} aria-current="page"{% endif %}>Projects</a>
+    <a href="{% url 'tools' %}"{% if p|slice:':7' == '/tools/' %} aria-current="page"{% endif %}>Farming tools</a>
+    <a href="{% url 'lab' %}"{% if p == '/lab/' %} aria-current="page"{% endif %}>Research lab</a>
+    <a href="{% url 'news' %}"{% if p|slice:':6' == '/news/' %} aria-current="page"{% endif %}>News</a>
+    <a href="{% url 'opportunities' %}"{% if p|slice:':15' == '/opportunities/' %} aria-current="page"{% endif %}>Join us</a>
+    <a class="btn" href="{% url 'contact' %}">Contact</a>
+    {% endwith %}
+  </nav>
+</div></header>
+<main id="main">
+{% if messages %}<div class="wrap" role="status">{% for message in messages %}<p class="flash {{ message.tags }}">{{ message }}</p>{% endfor %}</div>{% endif %}
+{% block main %}{% endblock %}
+</main>
+<footer><div class="wrap">
+  <div class="cols">
+    <div>
+      <a class="brand" href="{% url 'home' %}"><img src="{% static 'emblem.png' %}" alt="" width="52" height="52">{{ site.short_name }}</a>
+      <p>{{ site.name }}</p>{% if site.name_nepali %}<p lang="ne">{{ site.name_nepali }}</p>{% endif %}
+    </div>
+    <div><h2>Our work</h2><ul>
+      <li><a href="{% url 'projects' %}">Projects</a></li><li><a href="{% url 'tools' %}">Farming tools</a></li>
+      <li><a href="{% url 'resources' %}">Resources</a></li><li><a href="{% url 'events' %}">Events</a></li>
+      <li><a href="{% url 'gallery' %}">Photos</a></li></ul></div>
+    <div><h2>Organisation</h2><ul>
+      <li><a href="{% url 'about' %}">About us</a></li><li><a href="{% url 'opportunities' %}">Internships</a></li>
+      {% for page in footer_pages %}<li><a href="{{ page.get_absolute_url }}">{{ page.title }}</a></li>{% endfor %}
+      <li><a href="{% url 'panel_home' %}">Staff login</a></li></ul></div>
+    <div><h2>Contact</h2><ul>
+      <li>{{ site.address }}</li><li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+      {% if site.phone %}<li><a href="tel:{{ site.phone|cut:' ' }}">{{ site.phone }}</a></li>{% endif %}
+      {% for name, url in site.socials %}<li><a href="{{ url }}">{{ name }}</a></li>{% endfor %}</ul></div>
+  </div>
+  <div class="end"><span>© {{ year }} {{ site.short_name }}</span><span>Registered non-profit, Nepal</span></div>
+</div></footer>
+</body></html>

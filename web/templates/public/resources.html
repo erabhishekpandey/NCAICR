@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Resources{% endblock %}
+{% block main %}
+<div class="title"><div class="wrap"><h1>Resources</h1><p>Worksheets and publications to use on the farm, in class or in a cooperative meeting.</p></div></div>
+<div class="section wrap"><ul class="rows">{% for r in resources %}<li><a href="{{ r.url }}">{{ r.title }}{% if r.file %} (PDF, {{ r.file.size|filesizeformat }}){% endif %}</a><p>{{ r.summary }}</p></li>{% empty %}<li>No resources yet.</li>{% endfor %}</ul></div>
+{% endblock %}

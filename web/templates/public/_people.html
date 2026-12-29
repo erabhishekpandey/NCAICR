@@ -1,0 +1,2 @@
+<div class="people">{% for m in people %}<div>{% if m.photo %}<img src="{{ m.photo.url }}" alt="{{ m.name }}" loading="lazy">{% else %}<div class="initials" aria-hidden="true">{{ m.initials }}</div>{% endif %}
+<h3>{{ m.name }}</h3><p>{{ m.role }}</p>{% if m.bio %}<p>{{ m.bio }}</p>{% endif %}{% if m.link %}<p><a href="{{ m.link }}">Profile</a></p>{% endif %}</div>{% endfor %}</div>

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Photos{% endblock %}
+{% block main %}
+<div class="title"><div class="wrap"><h1>Photos</h1></div></div>
+<div class="section wrap">{% if page.object_list %}<div class="photos">{% for p in page %}<figure><a href="{{ p.photo.url }}"><img src="{{ p.photo.url }}" alt="{{ p.caption }}" loading="lazy"></a><figcaption>{{ p.caption }}, {{ p.date|date:"F Y" }}</figcaption></figure>{% endfor %}</div>{% include "_pager.html" %}
+{% else %}<p class="empty">Photos from our field work will appear here.</p>{% endif %}</div>
+{% endblock %}

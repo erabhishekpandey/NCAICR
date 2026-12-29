@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Join us{% endblock %}
+{% block main %}
+<div class="title"><div class="wrap"><h1>Join us</h1><p>Apply for an internship, a place in the research lab or a volunteer role. You need a CV in PDF or Word.</p></div></div>
+<div class="section wrap">{% if openings %}{% include "public/_openings.html" %}{% else %}<p class="empty">Nothing is open right now. Follow our news for the next call.</p>{% endif %}</div>
+{% endblock %}

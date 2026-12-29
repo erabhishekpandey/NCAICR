@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ item.title }}{% endblock %}{% block og_title %}{{ item.title }}{% endblock %}
+{% block description %}{{ item.summary }}{% endblock %}
+{% block og_image %}{% if item.photo %}{{ request.scheme }}://{{ request.get_host }}{{ item.photo.url }}{% else %}{{ block.super }}{% endif %}{% endblock %}
+{% block main %}
+<div class="title"><div class="wrap"><a class="crumb" href="{% url 'projects' %}">Projects</a><h1>{{ item.title }}</h1><p>{{ item.summary }}</p></div></div>
+<div class="section wrap">{% if item.photo %}<img class="lead-photo" src="{{ item.photo.url }}" alt="">{% endif %}
+<div class="split"><div class="prose">{{ item.body|markdown }}</div>
+<dl class="facts"><div><dt>Status</dt><dd>{{ item.get_status_display }}</dd></div>
+{% if item.location %}<div><dt>Location</dt><dd>{{ item.location }}</dd></div>{% endif %}
+{% if item.partners %}<div><dt>Partners</dt><dd>{{ item.partners }}</dd></div>{% endif %}
+{% if item.start_date %}<div><dt>Dates</dt><dd>{{ item.start_date|date:"M Y" }}{% if item.end_date %} to {{ item.end_date|date:"M Y" }}{% endif %}</dd></div>{% endif %}
+<div><a class="btn" href="{% url 'contact' %}?subject={{ item.title|urlencode }}">Talk to us about this</a></div></dl></div></div>
+{% endblock %}

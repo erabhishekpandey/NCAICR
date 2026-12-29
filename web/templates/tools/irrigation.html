@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Irrigation planner{% endblock %}
+{% block description %}How much water your crop needs this month in Nepal, and how long to run your pump.{% endblock %}
+{% block main %}
+<div class="title"><div class="wrap"><a class="crumb" href="{% url 'tools' %}">Farming tools</a><h1>Irrigation planner</h1><p>Based on normal weather for the month. After good rain you need less, in a hot dry week more.</p></div></div>
+<div class="section wrap tool"><form class="form" data-rice>{% for field in form %}{% include "_field.html" %}{% endfor %}<button class="btn">Calculate</button></form>
+{% if result %}<div class="answer">{% if result.net > 0.05 %}<h2>Water to apply</h2><dl class="big"><div><dt>Each week</dt><dd>{{ result.litres_week|floatformat:"0g" }} <small>litres</small></dd></div>{% if result.pump_hours_week is not None %}<div><dt>Pump time each week</dt><dd>{{ result.pump_hours_week|floatformat:1 }} <small>hours</small></dd></div>{% endif %}<div><dt>Depth a day</dt><dd>{{ result.gross|floatformat:1 }} <small>mm</small></dd></div></dl>
+<p>Split this over the week. Water sandy soil little and often, and clay soil less often. Push a stick or your finger 10 cm into the soil first: if it is still moist, wait.</p>
+<p><a href="{% url 'solar' %}?litres={{ result.litres_day|floatformat:'0u' }}">Size a solar pump for this</a></p>
+{% else %}<h2>Rain normally covers this</h2><p>In a normal year, rain in this month meets the crop's needs at {{ place.name }}. Check the soil during dry spells.</p>{% endif %}
+<details><summary>How we worked it out</summary><table>
+<tr><td>Reference water use (Hargreaves)</td><td class="num">{{ result.et0|floatformat:2 }} mm a day</td></tr><tr><td>Crop coefficient (FAO 56)</td><td class="num">{{ result.kc|floatformat:2 }}</td></tr>
+<tr><td>Crop use, with soil loss for rice</td><td class="num">{{ result.use|floatformat:2 }} mm a day</td></tr><tr><td>Useful rain in a normal year</td><td class="num">{{ result.rain|floatformat:2 }} mm a day</td></tr>
+<tr><td>Still needed by the crop</td><td class="num">{{ result.net|floatformat:2 }} mm a day</td></tr></table>
+<p>We add water for losses: furrows and flooding deliver about 60% to the crop, sprinklers 75% and drip 90%. The method is from <a href="https://www.fao.org/4/x0490e/x0490e00.htm">FAO Irrigation and Drainage Paper 56</a>. Weather is the 1991–2020 average at {{ place.name }}.</p></details></div>
+{% else %}<div class="answer"><h2>Know your pump's flow</h2><p>Fill a 200-litre drum and time it. If it takes 5 minutes, the flow is 40 litres a minute. Enter that number to get pump hours.</p></div>{% endif %}
+</div>{% endblock %}

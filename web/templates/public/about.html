@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}About us{% endblock %}
+{% block main %}
+<div class="title"><div class="wrap"><h1>About us</h1>{% if site.name_nepali %}<p lang="ne">{{ site.name_nepali }}</p>{% endif %}</div></div>
+<div class="section wrap split">
+  <div class="prose">{{ site.about|markdown }}</div>
+  <dl class="facts"><div><dt>Office</dt><dd>{{ site.address }}</dd></div><div><dt>Where we work</dt><dd>All of Nepal</dd></div>
+  <div><dt>Email</dt><dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd></div>
+  {% if site.phone %}<div><dt>Phone</dt><dd><a href="tel:{{ site.phone|cut:' ' }}">{{ site.phone }}</a></dd></div>{% endif %}
+  <div><a href="{% url 'team' %}">Meet the team</a></div></dl>
+</div>
+{% if focus %}<section class="section wash"><div class="wrap"><div class="head"><h2>Our aims</h2><p>These six aims come from our constitution.</p></div>
+<div class="pairs">{% for f in focus %}<div><h3>{{ f.title }}</h3><p>{{ f.text }}</p></div>{% endfor %}</div></div></section>{% endif %}
+{% if partners %}<section class="section"><div class="wrap"><div class="head"><h2>Partners</h2></div>{% include "public/_partners.html" %}</div></section>{% endif %}
+{% endblock %}

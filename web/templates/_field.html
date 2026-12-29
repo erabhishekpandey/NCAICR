@@ -1,0 +1,8 @@
+<div class="field{% if wide or field.field.widget.input_type == 'file' %} wide{% endif %}">
+  <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+  {% if field.field.widget.input_type == 'file' and field.initial %}<div class="current">{% if field.initial.name|slice:"-5:" == ".webp" %}<img class="preview" src="{{ field.initial.url }}" alt="Current photo">{% else %}<a href="{{ field.initial.url }}">Open the current file</a>{% endif %}{% if not field.field.required %}
+  <div class="check"><input type="checkbox" name="{{ field.html_name }}-clear" id="{{ field.id_for_label }}_clear"><label for="{{ field.id_for_label }}_clear">Remove it</label></div>{% endif %}</div>{% endif %}
+  {{ field }}
+  {% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}
+  {% for e in field.errors %}<span class="error">{{ e }}</span>{% endfor %}
+</div>

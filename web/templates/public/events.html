@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Events{% endblock %}
+{% block main %}
+<div class="title"><div class="wrap"><h1>Events</h1><p>Field days, trainings and talks.</p></div></div>
+<div class="section wrap stack">
+<section><h2>Coming up</h2>{% for e in upcoming %}{% include "public/_event.html" %}{% empty %}<p class="empty">No events are planned yet. To host a training or field day with us, <a href="{% url 'contact' %}?subject=Host%20an%20event">send us a message</a>.</p>{% endfor %}</section>
+{% if past %}<section><h2>Past events</h2>{% for e in past %}{% include "public/_event.html" %}{% endfor %}</section>{% endif %}
+</div>{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block description %}{{ site.intro }}{% endblock %}
+{% block main %}
+<section class="hero"><div class="wrap">
+  <div><h1>{{ site.headline }}</h1><p>{{ site.intro }}</p>
+    <div class="actions"><a class="btn" href="{% url 'tools' %}">Use the farming tools</a><a class="btn plain" href="{% url 'opportunities' %}">Join us</a></div></div>
+  <div class="panel"><h2>Normal rainfall in {{ month_name }}, {{ place.name }}</h2>
+    <div class="figure-line">{{ rain_now|floatformat }} mm</div>
+    {{ chart }}
+    <p>Monthly averages for 1991–2020 from the Department of Hydrology and Meteorology. <a href="{% url 'climate' %}">See the outlook for your area</a></p></div>
+</div></section>
+<section class="section"><div class="wrap">
+  <div class="head"><h2>Free tools for your farm</h2><p>Made for Nepal's crops, land units and weather stations. Each tool shows where its numbers come from.</p></div>
+  {% include "tools/_list.html" %}
+</div></section>
+{% if projects %}<section class="section wash"><div class="wrap">
+  <div class="head"><h2>Projects</h2><a href="{% url 'projects' %}">All projects</a></div>
+  <div class="cards">{% for item in projects %}{% include "public/_card.html" %}{% endfor %}</div>
+</div></section>{% endif %}
+{% if focus %}<section class="section"><div class="wrap">
+  <div class="head"><h2>What we work on</h2><a href="{% url 'about' %}">About NCAICR</a></div>
+  <div class="pairs">{% for f in focus %}<div><h3>{{ f.title }}</h3><p>{{ f.text }}</p></div>{% endfor %}</div>
+</div></section>{% endif %}
+{% if openings %}<section class="section wash"><div class="wrap join">
+  <div><h2>Work and learn with us</h2><p class="muted">We are building our first team of interns, researchers and volunteers. Apply online in about ten minutes.</p></div>
+  {% include "public/_openings.html" %}
+</div></section>{% endif %}
+{% if events %}<section class="section"><div class="wrap"><div class="head"><h2>Coming up</h2><a href="{% url 'events' %}">All events</a></div>
+<ul class="rows">{% for e in events %}<li><a href="{% url 'events' %}#{{ e.slug }}">{{ e.title }}</a><span class="meta">{{ e.starts_at|date:"l j F Y, g:i A" }}, {{ e.location }}</span></li>{% endfor %}</ul></div></section>{% endif %}
+{% if posts %}<section class="section"><div class="wrap">
+  <div class="head"><h2>News and articles</h2><a href="{% url 'news' %}">All news</a></div>
+  <div class="cards">{% for item in posts %}{% include "public/_card.html" %}{% endfor %}</div>
+</div></section>{% endif %}
+{% if partners %}<section class="section wash"><div class="wrap"><div class="head"><h2>Partners</h2></div>{% include "public/_partners.html" %}</div></section>{% endif %}
+{% endblock %}

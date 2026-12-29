@@ -1,0 +1,4 @@
+{% extends "panel/base.html" %}
+{% block title %}Staff logins{% endblock %}
+{% block main %}<div class="head"><h1>Staff logins</h1><a class="btn" href="{% url 'panel_person_new' %}">Add a staff login</a><p>These people can open this panel. To show someone on the public website, use Team members.</p></div>
+<div class="tablebox"><table><thead><tr><th>Username</th><th>Name</th><th>Role</th><th>Last login</th><th>Access</th></tr></thead><tbody>{% for u in people %}<tr><td><a href="{% url 'panel_person' u.pk %}">{{ u.username }}</a></td><td>{{ u.get_full_name }}</td><td>{% if u.is_superuser %}Owner{% else %}Editor{% endif %}</td><td>{{ u.last_login|date:"j M Y"|default:"Never" }}</td><td><span class="tag{% if not u.is_active %} off{% endif %}">{% if u.is_active %}Can log in{% else %}Blocked{% endif %}</span></td></tr>{% endfor %}</tbody></table></div>{% endblock %}

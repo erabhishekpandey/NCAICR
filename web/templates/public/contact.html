@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Contact{% endblock %}
+{% block main %}
+<div class="title"><div class="wrap"><h1>Contact us</h1><p>Ask a question, suggest a project or correct something in our tools.</p></div></div>
+<div class="section wrap split"><form method="post" class="form" data-busy="Sending…">{% include "_spam.html" %}
+{% for field in form.visible_main %}{% if field.name == 'subject' or field.name == 'body' %}{% include "_field.html" with wide=1 %}{% else %}{% include "_field.html" %}{% endif %}{% endfor %}
+<div class="wide"><button class="btn" type="submit">Send message</button></div></form>
+<dl class="facts"><div><dt>Office</dt><dd>{{ site.address }}</dd></div><div><dt>Email</dt><dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd></div>
+{% if site.phone %}<div><dt>Phone</dt><dd><a href="tel:{{ site.phone|cut:' ' }}">{{ site.phone }}</a></dd></div>{% endif %}
+{% if site.office_hours %}<div><dt>Office hours</dt><dd>{{ site.office_hours }}</dd></div>{% endif %}
+<div><a href="https://www.openstreetmap.org/search?query=Itahari%2C%20Sunsari">Find Itahari on a map</a></div></dl></div>
+{% endblock %}

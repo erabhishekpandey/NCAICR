@@ -1,0 +1,2 @@
+<ul class="rows">{% for o in openings %}<li><a href="{{ o.get_absolute_url }}">{{ o.title }}</a><p>{{ o.summary }}</p>
+<span class="meta">{{ o.get_kind_display }}{% if o.location %}, {{ o.location }}{% endif %}{% if o.deadline %}. Apply by {{ o.deadline|date:"j F Y" }}{% else %}. Open all year{% endif %}</span></li>{% endfor %}</ul>

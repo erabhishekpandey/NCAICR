@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Fertiliser calculator{% endblock %}
+{% block description %}Work out kilos of urea, DAP and potash for your ropani, kattha or bigha.{% endblock %}
+{% block main %}
+<div class="title"><div class="wrap"><a class="crumb" href="{% url 'tools' %}">Farming tools</a><h1>Fertiliser calculator</h1><p>A soil test gives the best dose. If you have one, choose “Another crop or my soil test” and enter its figures.</p></div></div>
+<div class="section wrap tool"><form class="form" data-custom-crop>{% if form.non_field_errors %}<div class="errors">{{ form.non_field_errors.0 }}</div>{% endif %}{% for field in form %}{% include "_field.html" %}{% endfor %}<button class="btn">Calculate</button></form>
+{% if result %}<div class="answer"><h2>For the whole crop</h2><dl class="big"><div><dt>Urea</dt><dd>{{ result.urea|floatformat:1 }} <small>kg</small></dd></div><div><dt>DAP</dt><dd>{{ result.dap|floatformat:1 }} <small>kg</small></dd></div><div><dt>Potash (MOP)</dt><dd>{{ result.mop|floatformat:1 }} <small>kg</small></dd></div></dl>
+<p>Put all the DAP and potash in the soil at planting. Split the urea: part at planting or soon after, and the rest in one or two top dressings while the crop is growing. Legumes need little or no urea.</p>
+{% if result.extra_n > 0.05 %}<p>The DAP alone gives {{ result.extra_n|floatformat:1 }} kg more nitrogen than the dose, so you need no urea.</p>{% endif %}
+<p class="muted">Dose used: {{ result.n|floatformat }}-{{ result.p|floatformat }}-{{ result.k|floatformat }} kg of N, P₂O₅ and K₂O per hectare.{% if result.source %} Source: <a href="{{ result.source.5 }}">{{ result.source.4 }}</a>.{% endif %}</p>
+<details><summary>Your land in other units</summary><table>{% for name, value in result.conversions %}<tr><td>{{ name }}</td><td class="num">{{ value|floatformat:2 }}</td></tr>{% endfor %}</table></details></div>
+{% else %}<div class="answer"><h2>Doses we use</h2><div class="scroll"><table><thead><tr><th>Crop</th><th class="num">N</th><th class="num">P₂O₅</th><th class="num">K₂O</th></tr></thead>{% for key, d in doses.items %}<tr><td>{{ d.0 }}<br><a class="small" href="{{ d.5 }}">{{ d.4 }}</a></td><td class="num">{{ d.1 }}</td><td class="num">{{ d.2 }}</td><td class="num">{{ d.3 }}</td></tr>{% endfor %}</table></div>
+<p class="muted">Kilos per hectare. In 2023 the National Soil Science Research Centre issued <a href="https://narc.gov.np/?p=5290">new doses</a> for rice, wheat and maize that differ by region and irrigation. Ask your agriculture section for the one for your area.</p></div>{% endif %}
+</div>{% endblock %}

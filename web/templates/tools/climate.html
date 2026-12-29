@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Rain and climate risk{% endblock %}
+{% block description %}14-day rain and climate risk outlook and normal monthly rainfall for 18 weather stations in Nepal.{% endblock %}
+{% block main %}
+<div class="title"><div class="wrap"><a class="crumb" href="{% url 'tools' %}">Farming tools</a><h1>Rain and climate risk</h1><p>For {{ place.name }}, {{ place.district }} District.</p></div></div>
+<div class="section wrap">
+<form class="filters" data-auto>{% include "_field.html" with field=form.place %}<noscript><button class="btn">Show</button></noscript></form>
+<div class="stack">
+<section><h2>Next 14 days</h2>
+{% if days %}<ul class="risks">{% for r in risks %}<li class="{{ r.level }}"><span class="level">{{ r.level|capfirst }}</span><strong>{{ r.name }}</strong><p>{{ r.text }}{% if r.advice %} {{ r.advice }}{% endif %}</p></li>{% endfor %}</ul>
+{% else %}<p class="empty">The forecast service can't be reached right now. Please try again in a few minutes. Normal rainfall is below, and official warnings are at <a href="https://dhm.gov.np/">dhm.gov.np</a>.</p>{% endif %}</section>
+{% if days %}<section><h2>Forecast rain, {{ forecast_total|floatformat }} mm in total</h2>{{ forecast_chart }}
+<details><summary>Daily figures</summary><div class="scroll"><table><thead><tr><th>Day</th><th class="num">Rain, mm</th><th class="num">Chance of rain</th><th class="num">High, °C</th><th class="num">Low, °C</th><th class="num">Gusts, km/h</th></tr></thead><tbody>{% for d in days %}<tr><td>{{ d.date|date:"D j M" }}</td><td class="num">{{ d.rain|floatformat }}</td><td class="num">{% if d.chance is not None %}{{ d.chance }}%{% endif %}</td><td class="num">{{ d.tmax|floatformat:0 }}</td><td class="num">{{ d.tmin|floatformat:0 }}</td><td class="num">{% if d.gust is not None %}{{ d.gust|floatformat:0 }}{% endif %}</td></tr>{% endfor %}</tbody></table></div></details></section>{% endif %}
+<section><h2>A normal year</h2><p>{{ place.name }} normally gets {{ year_total|floatformat:0 }} mm of rain a year. June to September bring {{ monsoon_share }}% of it.</p>{{ chart }}
+<details><summary>Monthly figures</summary><div class="scroll"><table><thead><tr><th>Month</th><th class="num">Rain, mm</th><th class="num">Average high, °C</th><th class="num">Average low, °C</th></tr></thead><tbody>{% for n in normals %}<tr><td>{{ n.month }}</td><td class="num">{{ n.rain|floatformat }}</td><td class="num">{{ n.tmax|floatformat }}</td><td class="num">{{ n.tmin|floatformat }}</td></tr>{% endfor %}</tbody></table></div></details></section>
+<section><details><summary>How we set the warnings</summary>
+<ul><li><strong>Flood and landslide:</strong> high from {{ agri.DHM_24H_MM }} mm in 24 hours, the level at which <a href="https://dhm.gov.np/hydrology/rainfall-watch-map">DHM warns</a> of landslides on steep slopes and high flow in local rivers. Watch from {{ agri.HEAVY_RAIN_MM }} mm.</li>
+<li><strong>Heat:</strong> watch from {{ agri.HOT_C }}°C, high from {{ agri.VERY_HOT_C }}°C.</li><li><strong>Cold and frost:</strong> watch at {{ agri.COLD_C }}°C or below, high at 0°C or below.</li>
+<li><strong>Dry spell:</strong> watch from {{ agri.DRY_SPELL_DAYS }} days in a row with less than {{ agri.DRY_DAY_MM }} mm, high at 14.</li><li><strong>Strong wind:</strong> watch from {{ agri.WIND_KMH }} km/h gusts.</li></ul>
+<p>Only the {{ agri.DHM_24H_MM }} mm level is official. The others are our own planning levels.</p>
+<p>The forecast is from <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0). Days 8 to 14 are much less certain than the first week, and hill weather changes over short distances. Normals are the 1991–2020 averages of the Department of Hydrology and Meteorology, <a href="{{ place.source }}">as tabulated here</a>.</p>
+<p>This page is not an official warning. In an emergency follow <a href="https://dhm.gov.np/">DHM</a> and your ward office.</p></details></section>
+</div></div>{% endblock %}

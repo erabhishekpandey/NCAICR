@@ -1,0 +1,4 @@
+<div class="chart{% for m in marks %}{% if m.on %} picks{% endif %}{% endfor %}"><svg viewBox="0 0 {{ width }} {{ height }}" role="group" aria-label="{{ label }}, {{ unit }}">
+{% for t in ticks %}<line class="grid" x1="{{ left }}" x2="{{ end }}" y1="{{ t.y }}" y2="{{ t.y }}"/><text x="{{ left|add:'-8' }}" y="{{ t.y }}" dy="4" text-anchor="end">{{ t.text }}</text>{% endfor %}
+{% for m in marks %}<g tabindex="0" role="img" aria-label="{{ m.tip }}" data-tip="{{ m.tip }}" data-x="{{ m.cx }}"{% if m.on %} class="on"{% endif %}><rect class="hit" x="{{ m.slot_x }}" y="{{ top }}" width="{{ slot }}" height="{{ plot_h }}"/>{% if m.path %}<path class="bar" d="{{ m.path }}"/>{% endif %}<text x="{{ m.cx }}" y="{{ base }}" text-anchor="middle">{{ m.name }}</text></g>{% endfor %}
+</svg></div>

@@ -1,0 +1,2 @@
+<article class="narrow prose" id="{{ e.slug }}"><h3>{{ e.title }}{% if not e.is_published %} (draft){% endif %}</h3><p class="meta">{{ e.starts_at|date:"l j F Y, g:i A" }}{% if e.ends_at %} to {{ e.ends_at|date:"j F, g:i A" }}{% endif %}, {{ e.location }}</p>
+{% if e.photo %}<img src="{{ e.photo.url }}" alt="" loading="lazy">{% endif %}{{ e.body|markdown }}{% if e.signup_link %}<p><a class="btn" href="{{ e.signup_link }}">Sign up</a></p>{% endif %}</article>
