@@ -4,6 +4,6 @@
 {% block og_image %}{% if item.photo %}{{ request.scheme }}://{{ request.get_host }}{{ item.photo.url }}{% else %}{{ block.super }}{% endif %}{% endblock %}
 {% block main %}
 <div class="title"><div class="wrap"><a class="crumb" href="{% url 'news' %}">News</a><h1>{{ item.title }}</h1><p>{{ item.date|date:"j F Y" }}{% if item.author %}, {{ item.author }}{% endif %}</p></div></div>
-<article class="section wrap"><div class="narrow">{% if item.photo %}<img class="lead-photo" src="{{ item.photo.url }}" alt="">{% endif %}<div class="prose">{{ item.body|markdown }}</div></div></article>
+<article class="section wrap"><div class="narrow">{% if item.photo %}<img class="lead-photo" src="{{ item.photo.url }}" alt="">{% else %}<img class="lead-photo" src="{% art item.picture %}" alt="" width="600" height="380">{% endif %}<div class="prose">{{ item.body|markdown }}</div></div></article>
 {% if more %}<section class="section wash"><div class="wrap"><div class="head"><h2>More news</h2></div><div class="cards">{% for item in more %}{% include "public/_card.html" %}{% endfor %}</div></div></section>{% endif %}
 {% endblock %}

@@ -1,1 +1,1 @@
-<div class="tools">{% for t in tools %}<a href="{% url t.url %}"><h3>{{ t.name }}</h3><span>{{ t.text }}</span><b>{{ t.action }}</b></a>{% endfor %}</div>
+<div class="tools">{% for t in tools %}<a href="{% url t.url %}"><img src="{% art 'icon-' t.icon %}" alt="" width="60" height="60"><h3>{{ t.name }}</h3><span>{{ t.text }}</span><b>{{ t.action }}</b></a>{% endfor %}</div>

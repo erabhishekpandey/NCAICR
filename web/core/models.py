@@ -26,6 +26,35 @@ def private_storage():
     return PrivateStorage()
 
 
+class Picture(models.TextChoices):
+    """Drawings in static/art, used when there is no photo."""
+    TOOLS = "tools", "Phone in a field"
+    SOLAR = "solar", "Solar pump"
+    MULCH = "mulch", "Vegetable beds"
+    CALENDAR = "calendar", "Farmers with a crop calendar"
+    OFFICE = "office", "Our office"
+    PLOTS = "plots", "Two watered plots"
+    TERAI = "zone-terai", "Terai fields"
+    MIDHILL = "zone-midhill", "Hill terraces"
+    HIGHHILL = "zone-highhill", "Mountain orchard"
+
+
+class Icon(models.TextChoices):
+    TRACTOR = "tractor", "Tractor"
+    SHIELD = "shield", "Protected plant"
+    SOIL = "soil", "Soil and water"
+    RESEARCH = "research", "Research"
+    SHOP = "shop", "Farm business"
+    PEOPLE = "people", "People"
+    DATA = "data", "Chart"
+    WATER = "water", "Irrigation"
+    RAIN = "rain", "Weather"
+    SOLAR = "solar", "Solar energy"
+    CALENDAR = "calendar", "Calendar"
+    BAG = "bag", "Fertiliser bag"
+    CHAT = "chat", "Conversation"
+
+
 class Published(models.QuerySet):
     def public(self):
         return self.filter(is_published=True)
@@ -98,6 +127,7 @@ class SiteSettings(models.Model):
 class FocusArea(Content):
     title = models.CharField(max_length=80)
     text = models.TextField(max_length=600)
+    icon = models.CharField(max_length=20, choices=Icon, default=Icon.SHIELD)
     order = models.PositiveSmallIntegerField(default=0, help_text="Lower numbers come first.")
 
     class Meta:
@@ -145,6 +175,8 @@ class Project(SlugMixin, Content):
     summary = models.TextField(max_length=300)
     body = models.TextField("Full description", blank=True)
     photo = models.ImageField(upload_to="projects/", blank=True)
+    picture = models.CharField("Drawing", max_length=20, choices=Picture, default=Picture.MIDHILL,
+                               help_text="Shown when there is no photo.")
     location = models.CharField(max_length=100, blank=True)
     partners = models.CharField(max_length=200, blank=True)
     start_date = models.DateField(null=True, blank=True)
@@ -171,6 +203,8 @@ class Post(SlugMixin, Content):
     kind = models.CharField("Type", max_length=8, choices=Kind, default=Kind.NEWS)
     body = models.TextField("Text")
     photo = models.ImageField(upload_to="posts/", blank=True)
+    picture = models.CharField("Drawing", max_length=20, choices=Picture, default=Picture.TERAI,
+                               help_text="Shown when there is no photo.")
     date = models.DateField(default=timezone.localdate)
     author = models.CharField(max_length=80, blank=True)
 
@@ -263,6 +297,7 @@ class LabTheme(Content):
     title = models.CharField(max_length=100)
     question = models.CharField("Research question", max_length=200)
     text = models.TextField(max_length=600)
+    icon = models.CharField(max_length=20, choices=Icon, default=Icon.RESEARCH)
     order = models.PositiveSmallIntegerField(default=0, help_text="Lower numbers come first.")
 
     class Meta:

@@ -12,7 +12,7 @@ from django.test import Client, override_settings
 from core.views import OLD_PAGES
 
 STATIC_FILES = ["emblem.png", "favicon.png", "site.css", "site.js", "pages.js",
-                "fonts/manrope.woff", "fonts/newsreader.woff"]
+                "fonts/manrope.woff", "fonts/newsreader.woff", "art/terraces.svg", "art/ridge.svg"]
 MANIFEST = ".generated-files"
 OLD_PAGE = """<!doctype html><html lang="en"><head><meta charset="utf-8"><title>This page has moved</title>
 <link rel="canonical" href="{url}"><meta http-equiv="refresh" content="0; url={path}"></head>
@@ -73,6 +73,8 @@ class Command(BaseCommand):
         for link in sorted(self.links):
             if link.startswith("/media/"):
                 self.save(link[1:], self.fetch(link))
+            elif link.startswith("/static/") and link[1:] not in self.written:
+                self.save(link[1:], Path(finders.find(link.removeprefix("/static/"))).read_bytes())
             elif link not in pages and link[1:] not in self.written:
                 raise CommandError(f"A page links to {link}, which is not in the copy.")
         for old, new in OLD_PAGES.items():

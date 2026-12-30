@@ -1,6 +1,7 @@
 import markdown as md
 import nh3
 from django import template
+from django.templatetags.static import static
 from django.utils.safestring import mark_safe
 
 register = template.Library()
@@ -27,3 +28,9 @@ def attr(obj, name):
     display = getattr(obj, f"get_{name}_display", None)
     value = display() if display else getattr(obj, name)
     return value() if callable(value) else value
+
+
+@register.simple_tag
+def art(*name):
+    """The address of a drawing in static/art."""
+    return static(f"art/{''.join(name)}.svg")

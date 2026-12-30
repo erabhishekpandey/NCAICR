@@ -10,6 +10,6 @@
   <div><a href="{% url 'team' %}">Meet the team</a></div></dl>
 </div>
 {% if focus %}<section class="section wash"><div class="wrap"><div class="head"><h2>Our aims</h2><p>These six aims come from our constitution.</p></div>
-<div class="pairs">{% for f in focus %}<div><h3>{{ f.title }}</h3><p>{{ f.text }}</p></div>{% endfor %}</div></div></section>{% endif %}
+<div class="pairs">{% for f in focus %}<div class="with-icon"><img src="{% art 'icon-' f.icon %}" alt="" width="64" height="64"><h3>{{ f.title }}</h3><p>{{ f.text }}</p></div>{% endfor %}</div></div></section>{% endif %}
 {% if partners %}<section class="section"><div class="wrap"><div class="head"><h2>Partners</h2></div>{% include "public/_partners.html" %}</div></section>{% endif %}
 {% endblock %}

@@ -81,7 +81,7 @@ FOCUS = [
 
 PROJECTS = [
     {
-        "title": "Free digital tools for Nepali farmers", "status": "ongoing", "location": "Online, all Nepal",
+        "picture": "tools", "title": "Free digital tools for Nepali farmers", "status": "ongoing", "location": "Online, all Nepal",
         "summary": "A crop calendar, climate risk outlook, irrigation planner and other calculators, free on this "
                    "website and built on published data.",
         "body": """Most farm calculators are made for other countries. They use hectares instead of ropani and \
@@ -104,7 +104,7 @@ If a planting month looks wrong for your area, tell us through the contact page.
 useful thing you can send.""",
     },
     {
-        "title": "Solar irrigation for small farms",
+        "picture": "solar", "title": "Solar irrigation for small farms",
         "summary": "Compare the cost and reliability of solar pumping with the pumps farmers already use, and check "
                    "that the water source can keep up in the dry season.",
         "body": """## The question
@@ -124,7 +124,7 @@ without drawing down its water source?
 A farmer group or cooperative with a shared water source, and a funding or equipment partner.""",
     },
     {
-        "title": "Keeping moisture in the soil",
+        "picture": "mulch", "title": "Keeping moisture in the soil",
         "summary": "Compare vegetable beds with and without a layer of crop residue, and record soil moisture, "
                    "watering and weeding time over one season.",
         "body": """## The question
@@ -141,7 +141,7 @@ each watering, weeding time and the harvest, using our farm trial worksheet.
 Ten or more growers willing to keep records for one season, and a school or college to help with measurements.""",
     },
     {
-        "title": "Local crop calendars with farmers",
+        "picture": "calendar", "title": "Local crop calendars with farmers",
         "summary": "Sit down with growers to record when they plant now, when they used to plant, and which weeks "
                    "carry the most risk.",
         "body": """## The question
@@ -235,7 +235,7 @@ between Nepali, Maithili, Tharu, Limbu and English, take honest photos in the fi
 
 POSTS = [
     {
-        "title": "NCAICR is now a registered organisation", "kind": "news", "date": "2026-12-29", "author": "NCAICR",
+        "picture": "office", "title": "NCAICR is now a registered organisation", "kind": "news", "date": "2026-12-29", "author": "NCAICR",
         "body": """The Nepal Centre for Agricultural Innovation and Climate Resilience was registered on 29 December \
 2026 under the Association Registration Act, 2034.
 
@@ -246,7 +246,7 @@ Our first steps are to build the team, form a small research group and find loca
 projects. If you farm, study, teach or work in local government and want to take part, please write to us.""",
     },
     {
-        "title": "Which plot used more water?", "kind": "article", "date": "2026-12-28", "author": "NCAICR",
+        "picture": "plots", "title": "Which plot used more water?", "kind": "article", "date": "2026-12-28", "author": "NCAICR",
         "body": """Two neighbours irrigate tomatoes on the same day. One runs a pump for 20 minutes, the other for 40. \
 Which plot used more water?
 
@@ -312,9 +312,11 @@ GitHub hosts this website and may record visitors' internet addresses for securi
 Write to ncaicr.org@gmail.com with any question about your information."""
 
 ROWS = [
-    (m.FocusArea, [{"title": t, "text": x} for t, x in FOCUS]),
+    (m.FocusArea, [{"title": t, "text": x, "icon": i} for (t, x), i in
+                   zip(FOCUS, ("tractor", "shield", "soil", "research", "shop", "people"))]),
     (m.Project, PROJECTS),
-    (m.LabTheme, [{"title": t, "question": q, "text": x} for t, q, x in LAB]),
+    (m.LabTheme, [{"title": t, "question": q, "text": x, "icon": i} for (t, q, x), i in
+                  zip(LAB, ("data", "water", "soil", "tractor", "people"))]),
     (m.Opening, OPENINGS),
     (m.Post, POSTS),
     (m.Page, [{"title": "Privacy", "body": PRIVACY}]),
