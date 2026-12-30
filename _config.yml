@@ -1,3 +1,0 @@
-# GitHub Pages: publish only the finished pages, not the code behind them.
-title: NCAICR
-exclude: [web, render.yaml, README.md]
