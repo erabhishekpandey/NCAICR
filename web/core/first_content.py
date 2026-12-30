@@ -52,7 +52,7 @@ TEAM = [
     ("Sushila Parajuli", "Member", "committee", "sushila.webp"),
     ("Bisakha Rai", "Member", "committee", "bisakha.webp"),
     ("Er. Abhishek Pandey", "Executive Director", "staff", "IMG_9084.jpg"),
-    ("Er. Akrish Acharya", "Project Coordinator", "staff", "akrish.webp"),
+    ("Er. Akrish Acharya", "Project Coordinator", "staff", "akrish-acharya.webp"),
 ]
 
 WORKSHEETS = [
