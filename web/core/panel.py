@@ -23,12 +23,12 @@ from .services import record, too_many
 SECTIONS = {
     "posts": {
         "model": m.Post, "title": "News and posts", "one": "post", "search": "title",
-        "fields": ["title", "kind", "body", "photo", "date", "author", "is_published"],
+        "fields": ["title", "kind", "body", "photo", "picture", "date", "author", "is_published"],
         "columns": [("kind", "Type"), ("date", "Date")],
     },
     "projects": {
         "model": m.Project, "title": "Projects", "one": "project", "search": "title",
-        "fields": ["title", "status", "summary", "body", "photo", "location", "partners", "start_date",
+        "fields": ["title", "status", "summary", "body", "photo", "picture", "location", "partners", "start_date",
                    "end_date", "order", "is_published"],
         "columns": [("status", "Status"), ("location", "Location")],
     },
@@ -50,7 +50,7 @@ SECTIONS = {
     },
     "lab-themes": {
         "model": m.LabTheme, "title": "Research lab themes", "one": "lab theme", "search": "title",
-        "fields": ["title", "question", "text", "order", "is_published"],
+        "fields": ["title", "question", "text", "icon", "order", "is_published"],
         "columns": [("question", "Question")],
     },
     "resources": {
@@ -70,7 +70,7 @@ SECTIONS = {
     },
     "focus-areas": {
         "model": m.FocusArea, "title": "Focus areas", "one": "focus area", "search": "title",
-        "fields": ["title", "text", "order", "is_published"], "columns": [],
+        "fields": ["title", "text", "icon", "order", "is_published"], "columns": [],
     },
     "pages": {
         "model": m.Page, "title": "Other pages", "one": "page", "search": "title",

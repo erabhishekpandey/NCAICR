@@ -4,8 +4,8 @@
 {% block og_image %}{% if item.photo %}{{ request.scheme }}://{{ request.get_host }}{{ item.photo.url }}{% else %}{{ block.super }}{% endif %}{% endblock %}
 {% block main %}
 <div class="title"><div class="wrap"><a class="crumb" href="{% url 'projects' %}">Projects</a><h1>{{ item.title }}</h1><p>{{ item.summary }}</p></div></div>
-<div class="section wrap">{% if item.photo %}<img class="lead-photo" src="{{ item.photo.url }}" alt="">{% endif %}
-<div class="split"><div class="prose">{{ item.body|markdown }}</div>
+<div class="section wrap"><div class="split"><div>{% if item.photo %}<img class="lead-photo" src="{{ item.photo.url }}" alt="">{% else %}<img class="lead-photo" src="{% art item.picture %}" alt="" width="600" height="380">{% endif %}
+<div class="prose">{{ item.body|markdown }}</div></div>
 <dl class="facts"><div><dt>Status</dt><dd>{{ item.get_status_display }}</dd></div>
 {% if item.location %}<div><dt>Location</dt><dd>{{ item.location }}</dd></div>{% endif %}
 {% if item.partners %}<div><dt>Partners</dt><dd>{{ item.partners }}</dd></div>{% endif %}

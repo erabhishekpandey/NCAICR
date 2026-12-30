@@ -2,17 +2,23 @@
 {% block title %}Home{% endblock %}
 {% block description %}{{ site.intro }}{% endblock %}
 {% block main %}
-<section class="hero"><div class="wrap">
-  <div><h1>{{ site.headline }}</h1><p>{{ site.intro }}</p>
-    <div class="actions"><a class="btn" href="{% url 'tools' %}">Use the farming tools</a><a class="btn plain" href="{% url 'opportunities' %}">Join us</a></div></div>
-  <div class="panel" id="rain-now"><h2>Normal rainfall in {{ month_name }}, {{ place.name }}</h2>
-    <div class="figure-line">{{ rain_now|floatformat }} mm</div>
-    {{ chart }}
-    <p>Monthly averages for 1991–2020 from the Department of Hydrology and Meteorology. <a href="{% url 'climate' %}">See the outlook for your area</a></p></div>
-</div></section>
+<section class="hero"><div class="wrap"><h1>{{ site.headline }}</h1>
+  <div><p>{{ site.intro }}</p><div class="actions"><a class="btn" href="{% url 'tools' %}">Use the farming tools</a><a class="btn plain" href="{% url 'opportunities' %}">Join us</a></div></div></div>
+  <img class="scene" src="{% art 'hero' %}" alt="Drawing of farmers planting rice below terraced hills and the Himalaya, beside a solar panel" width="1600" height="760"></section>
 <section class="section"><div class="wrap">
   <div class="head"><h2>Free tools for your farm</h2><p>Made for Nepal's crops, land units and weather stations. Each tool shows where its numbers come from.</p></div>
   {% include "tools/_list.html" %}
+</div></section>
+<section class="section wash"><div class="wrap">
+  <div class="head"><h2>Where do you farm?</h2><p>Choose your zone to see what to sow and harvest each month.</p></div>
+  <div class="cards zones">{% for z in zones %}<article class="card"><img src="{% art 'zone-' z.key %}" alt="" loading="lazy" width="600" height="380"><div class="in"><h3><a href="{% url 'crop_calendar' %}?zone={{ z.key }}">{{ z.name }}</a></h3><p>{{ z.text }}</p><b>See the crop calendar</b></div></article>{% endfor %}</div>
+</div></section>
+<section class="section"><div class="wrap weather">
+  <div><img src="{% art 'icon-rain' %}" alt="" width="84" height="84"><h2>Plan around the rain</h2><p>Most of the year's rain falls between June and September. See what is normal at 18 weather stations, and what the next 14 days may bring.</p><p><a class="btn" href="{% url 'climate' %}">See the outlook for your area</a></p></div>
+  <div class="panel" id="rain-now"><h2>Normal rainfall in {{ month_name }}, {{ place.name }}</h2>
+    <div class="figure-line">{{ rain_now|floatformat }} mm</div>
+    {{ chart }}
+    <p>Monthly averages for 1991–2020 from the Department of Hydrology and Meteorology.</p></div>
 </div></section>
 {% if projects %}<section class="section wash"><div class="wrap">
   <div class="head"><h2>Projects</h2><a href="{% url 'projects' %}">All projects</a></div>
@@ -20,7 +26,7 @@
 </div></section>{% endif %}
 {% if focus %}<section class="section"><div class="wrap">
   <div class="head"><h2>What we work on</h2><a href="{% url 'about' %}">About NCAICR</a></div>
-  <div class="pairs">{% for f in focus %}<div><h3>{{ f.title }}</h3><p>{{ f.text }}</p></div>{% endfor %}</div>
+  <div class="pairs">{% for f in focus %}<div class="with-icon"><img src="{% art 'icon-' f.icon %}" alt="" width="64" height="64"><h3>{{ f.title }}</h3><p>{{ f.text }}</p></div>{% endfor %}</div>
 </div></section>{% endif %}
 {% if openings %}<section class="section wash"><div class="wrap join">
   <div><h2>Work and learn with us</h2><p class="muted">We are building our first team of interns, researchers and volunteers. Apply {% if static_site %}by email{% else %}online in about ten minutes{% endif %}.</p></div>

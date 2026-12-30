@@ -1,4 +1,4 @@
-<article class="card">{% if item.photo %}<img src="{{ item.photo.url }}" alt="" loading="lazy">{% endif %}<div class="in">
+<article class="card">{% if item.photo %}<img src="{{ item.photo.url }}" alt="" loading="lazy">{% else %}<img src="{% art item.picture %}" alt="" loading="lazy" width="600" height="380">{% endif %}<div class="in">
 {% if item.status %}<span class="status {{ item.status }}">{{ item.get_status_display }}</span>{% else %}<span class="meta">{{ item.date|date:"j F Y" }}{% if item.kind == 'press' %}, press release{% endif %}</span>{% endif %}
 <h3><a href="{{ item.get_absolute_url }}">{{ item.title }}</a></h3>
 <p>{% if item.summary %}{{ item.summary }}{% else %}{{ item.body|plain|truncatewords:26 }}{% endif %}</p></div></article>

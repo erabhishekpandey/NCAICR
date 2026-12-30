@@ -17,24 +17,32 @@ from . import agri, charts
 from .first_content import STATIC_PRIVACY
 from .forms import ApplicationForm, MessageForm
 from .models import (
-    Event, FocusArea, GalleryPhoto, LabTheme, Opening, Page, Partner, Post, Project, Resource, TeamMember,
+    CropWindow, Event, FocusArea, GalleryPhoto, LabTheme, Opening, Page, Partner, Post, Project,
+    Resource, TeamMember,
 )
 from .services import notify_office, too_many
 
 TOOLS = [
-    {"url": "crop_calendar", "name": "Crop calendar", "action": "See what to plant",
+    {"url": "crop_calendar", "icon": "calendar", "name": "Crop calendar", "action": "See what to plant",
      "text": "Sowing and harvest months for 17 crops in the Terai, mid-hills and high hills, with sources."},
-    {"url": "climate", "name": "Rain and climate risk", "action": "Check your area",
+    {"url": "climate", "icon": "rain", "name": "Rain and climate risk", "action": "Check your area",
      "text": "A 14-day outlook with flood, heat, cold and dry-spell warnings, beside normal monthly rainfall."},
-    {"url": "advisor", "name": "AI agriculture consultant", "action": "Ask a question",
+    {"url": "advisor", "icon": "chat", "name": "AI agriculture consultant", "action": "Ask a question",
      "text": "Ask about your crop, soil or water in Nepali or English."},
-    {"url": "irrigation", "name": "Irrigation planner", "action": "Plan your water",
+    {"url": "irrigation", "icon": "water", "name": "Irrigation planner", "action": "Plan your water",
      "text": "How much water your crop needs this month, and how long to run the pump."},
-    {"url": "fertiliser", "name": "Fertiliser calculator", "action": "Work out the bags",
+    {"url": "fertiliser", "icon": "bag", "name": "Fertiliser calculator", "action": "Work out the bags",
      "text": "Turn a nutrient dose into kilos of urea, DAP and potash for your ropani, kattha or bigha."},
-    {"url": "solar", "name": "Solar pump sizing", "action": "Size a pump",
+    {"url": "solar", "icon": "solar", "name": "Solar pump sizing", "action": "Size a pump",
      "text": "Estimate the solar panel size for the water you need and the height you lift it."},
 ]
+
+
+def farming_zones():
+    texts = {"terai": "Flat, warm plains in the south. Rice, wheat, mustard and vegetables.",
+             "midhill": "Terraced slopes. Maize, rice, potato and vegetables.",
+             "highhill": "Short, cool seasons. Potato and hardy vegetables."}
+    return [{"key": key, "name": label, "text": texts[key]} for key, label in CropWindow.Zone.choices]
 
 
 def visible(request, model):
@@ -76,7 +84,7 @@ def home(request):
         "tools": tools_for_page(), "place": place,
         "tool_data": agri.browser_data("places") if settings.STATIC_SITE else None, "month_name": f"{timezone.localdate():%B}",
         "rain_now": place["rain"][month - 1], "chart": normal_rain_chart(place, month - 1),
-        "focus": FocusArea.objects.public(),
+        "zones": farming_zones(), "focus": FocusArea.objects.public(),
         "projects": Project.objects.public()[:3],
         "posts": Post.objects.public()[:3],
         "events": Event.objects.public().filter(starts_at__gte=timezone.now()).order_by("starts_at")[:2],
