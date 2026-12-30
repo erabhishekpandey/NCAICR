@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Solar pump sizing{% endblock %}
+{% block description %}Estimate the solar panel size for an irrigation pump from water need and lift.{% endblock %}
+{% block main %}
+<div class="title"><div class="wrap"><a class="crumb" href="{% url 'tools' %}">Farming tools</a><h1>Solar pump sizing</h1><p>A first estimate to take to a supplier or engineer.</p></div></div>
+<div class="section wrap tool"><form class="form"{% if static_site %} data-tool="solar"{% endif %}>{% for field in form %}{% include "_field.html" %}{% endfor %}<button class="btn">Calculate</button></form>
+{% if result %}<div class="answer"><h2>You need about</h2><dl class="big"><div><dt>Solar panels</dt><dd>{{ result.watts|floatformat:"0g" }} <small>watts</small></dd></div><div><dt>Pump flow</dt><dd>{{ result.flow_lpm|floatformat:0 }} <small>litres a minute</small></dd></div></dl>
+<p>Before you buy, check that the well or stream can give this much water every day in the driest month. A solar pump costs little to run, so it is easy to pump a source dry.</p>
+<details><summary>How we worked it out</summary><table><tr><td>Energy to lift the water</td><td class="num">{{ result.hydraulic_wh|floatformat:"0g" }} Wh a day</td></tr><tr><td>Energy the pump draws</td><td class="num">{{ result.electric_wh|floatformat:"0g" }} Wh a day</td></tr></table><p>Lifting energy is water weight times height. We divide it by the pump efficiency, then by the sun hours, and add a quarter for heat, dust and wiring losses in the panels.</p></details></div>
+{% else %}<div class="answer"><h2>Don't know your water need?</h2><p>Start with the <a href="{% url 'irrigation' %}">irrigation planner</a>. It links back here with the daily litres filled in.</p></div>{% endif %}
+</div>{% endblock %}

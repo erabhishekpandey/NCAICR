@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solar pump sizing | NCAICR</title>
+<meta name="description" content="Estimate the solar panel size for an irrigation pump from water need and lift.">
+<meta property="og:title" content="Nepal Centre for Agricultural Innovation and Climate Resilience">
+<meta property="og:site_name" content="NCAICR">
+<meta property="og:image" content="https://erabhishekpandey.github.io/NCAICR/static/emblem.png">
+<meta name="theme-color" content="#0d3b25">
+<link rel="icon" href="../../static/favicon.png">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+<script defer src="../../static/pages.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="../../"><img src="../../static/emblem.png" alt="" width="52" height="52">NCAICR</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Main">
+    
+    <a href="../../about/">About</a>
+    <a href="../../team/">Team</a>
+    <a href="../../projects/">Projects</a>
+    <a href="../../tools/" aria-current="page">Farming tools</a>
+    <a href="../../lab/">Research lab</a>
+    <a href="../../news/">News</a>
+    <a href="../../opportunities/">Join us</a>
+    <a class="btn" href="../../contact/">Contact</a>
+    
+  </nav>
+</div></header>
+<main id="main">
+
+
+<div class="title"><div class="wrap"><a class="crumb" href="../../tools/">Farming tools</a><h1>Solar pump sizing</h1><p>A first estimate to take to a supplier or engineer.</p></div></div>
+<div class="section wrap tool"><form class="form" data-tool="solar"><div class="field">
+  <label for="id_litres">Water needed, litres a day</label>
+  
+  <input type="number" name="litres" value="20000" min="100" max="5000000" step="any" required id="id_litres">
+  
+  
+</div>
+<div class="field">
+  <label for="id_head">Total lift, metres</label>
+  
+  <input type="number" name="head" value="15" min="1" max="300" step="any" required aria-describedby="id_head_helptext" id="id_head">
+  <small>From the water level to the outlet, plus an allowance for pipe friction.</small>
+  
+</div>
+<div class="field">
+  <label for="id_sun">Peak sun hours a day</label>
+  
+  <input type="number" name="sun" value="4.5" min="1" max="8" step="any" required aria-describedby="id_sun_helptext" id="id_sun">
+  <small>Use the value for your site in the month you irrigate most.</small>
+  
+</div>
+<div class="field">
+  <label for="id_pump_eff">Pump and motor efficiency, %</label>
+  
+  <input type="number" name="pump_eff" value="40" min="10" max="90" step="any" required id="id_pump_eff">
+  
+  
+</div>
+<button class="btn">Calculate</button></form>
+<div class="answer"><h2>Don't know your water need?</h2><p>Start with the <a href="../../tools/irrigation/">irrigation planner</a>. It links back here with the daily litres filled in.</p></div>
+</div>
+</main>
+<footer><div class="wrap">
+  <div class="cols">
+    <div>
+      <a class="brand" href="../../"><img src="../../static/emblem.png" alt="" width="52" height="52">NCAICR</a>
+      <p>Nepal Centre for Agricultural Innovation and Climate Resilience</p><p lang="ne">नेपाल कृषि नवप्रवर्तन तथा जलवायु उत्थानशील केन्द्र</p>
+    </div>
+    <div><h2>Our work</h2><ul>
+      <li><a href="../../projects/">Projects</a></li><li><a href="../../tools/">Farming tools</a></li>
+      <li><a href="../../resources/">Resources</a></li><li><a href="../../events/">Events</a></li>
+      <li><a href="../../gallery/">Photos</a></li></ul></div>
+    <div><h2>Organisation</h2><ul>
+      <li><a href="../../about/">About us</a></li><li><a href="../../opportunities/">Internships</a></li>
+      <li><a href="../../pages/privacy/">Privacy</a></li>
+      </ul></div>
+    <div><h2>Contact</h2><ul>
+      <li>Itahari-05, Sunsari, Koshi Province, Nepal</li><li><a href="mailto:ncaicr.org@gmail.com">ncaicr.org@gmail.com</a></li>
+      <li><a href="tel:+9779843708569">+977 9843708569</a></li>
+      </ul></div>
+  </div>
+  <div class="end"><span>© 2026 NCAICR</span><span>Registered non-profit, Nepal</span></div>
+</div></footer>
+</body></html>

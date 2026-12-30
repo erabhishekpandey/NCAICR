@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Crop calendar for Nepal{% endblock %}
+{% block description %}When to sow and harvest rice, maize, wheat, potato and vegetables in the Terai, mid-hills and high hills of Nepal.{% endblock %}
+{% block main %}
+<div class="title"><div class="wrap"><a class="crumb" href="{% url 'tools' %}">Farming tools</a><h1>Crop calendar</h1><p>Usual sowing and harvest months. Your own dates depend on altitude, variety, water and this year's rain.</p></div></div>
+<div class="section wrap">
+<nav class="tabs" aria-label="Farming zone">{% for v, label in zones %}<a href="{% querystring zone=v %}" data-zone="{{ v }}"{% if v == zone %} aria-current="true"{% endif %}>{{ label }}</a>{% endfor %}</nav>
+<form class="filters" data-auto{% if static_site %} data-calendar{% endif %}><input type="hidden" name="zone" value="{{ zone }}">
+<div class="field"><label for="kind">Crop type</label><select name="kind" id="kind"><option value="">All crops</option>{% for v, label in kinds %}<option value="{{ v }}"{% if v == kind %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+<div class="field"><label for="month">Can be sown in</label><select name="month" id="month"><option value="">Any month</option>{% for n, name in months %}<option value="{{ n }}"{% if n == month %} selected{% endif %}>{{ name }}</option>{% endfor %}</select></div>
+<noscript><button class="btn">Show</button></noscript><button class="btn plain" type="button" data-print>Print</button></form>
+<div id="calendar">{% if table %}<div class="key"><span><i class="sow"></i>Sow or plant</span><span><i class="harvest"></i>Harvest</span></div>
+<div class="scroll"><table class="calendar"><caption class="skip">Crop calendar, {{ zone_name }}</caption><thead><tr><th scope="col">Crop</th>{% for n, name in months %}<th scope="col"{% if n == now %} class="now"{% endif %}>{{ name }}</th>{% endfor %}</tr></thead><tbody>
+{% for t in table %}<tr><th scope="row">{{ t.row.crop }}<span lang="ne">{{ t.row.crop_nepali }}</span></th>{% for c in t.cells %}<td{% if c.now %} class="now"{% endif %}>{% if c.sow %}<i class="sow">Sow</i>{% endif %}{% if c.harvest %}<i class="harvest">Harvest</i>{% endif %}</td>{% endfor %}</tr>{% endfor %}
+</tbody></table></div>
+<details><summary>Notes and sources</summary><ul>{% for t in table %}{% if t.row.note %}<li><strong>{{ t.row.crop }}:</strong> {{ t.row.note }}</li>{% endif %}{% endfor %}</ul>
+<p>The months come from these publications:</p><ul>{% for name, link in sources %}<li>{% if link %}<a href="{{ link }}">{{ name }}</a>{% else %}{{ name }}{% endif %}</li>{% endfor %}</ul></details>
+{% else %}<p class="empty">No crop in our calendar matches. <a href="?zone={{ zone }}">Show all crops for this zone</a></p>{% endif %}</div>
+<p class="muted">Do farmers near you plant at another time? <a href="{% url 'contact' %}?subject=Crop%20calendar%20correction">Tell us</a> and we will check it.</p>
+</div>{% endblock %}

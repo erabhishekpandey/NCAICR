@@ -1,0 +1,3 @@
+{% csrf_token %}{% if form.errors %}<div class="errors" role="alert">{% for e in form.non_field_errors %}{{ e }} {% empty %}Please check the marked fields.{% endfor %}</div>{% endif %}
+{% for field in form.visible_fields %}{% if field.field.widget.input_type == 'checkbox' %}<div class="wide"><div class="check">{{ field }}<label for="{{ field.id_for_label }}">{{ field.label }}</label></div>{% if field.help_text %}<small class="muted">{{ field.help_text }}</small>{% endif %}{% for e in field.errors %}<span class="error">{{ e }}</span>{% endfor %}</div>
+{% elif field.field.widget.attrs.rows or field.name == 'title' %}{% include "_field.html" with wide=1 %}{% else %}{% include "_field.html" %}{% endif %}{% endfor %}

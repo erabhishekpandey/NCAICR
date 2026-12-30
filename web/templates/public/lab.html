@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Research lab{% endblock %}
+{% block description %}{{ site.lab_intro }}{% endblock %}
+{% block main %}
+<div class="title"><div class="wrap"><h1>Research lab</h1><p>{{ site.lab_intro }}</p>
+{% if openings %}<p><a class="btn" href="{{ openings.0.get_absolute_url }}">Apply to join the lab</a></p>{% endif %}</div></div>
+<div class="section wrap"><div class="head"><h2>Research themes</h2></div>
+<div class="pairs">{% for t in themes %}<div><h3>{{ t.title }}</h3><p><strong>{{ t.question }}</strong></p><p>{{ t.text }}</p></div>{% endfor %}</div></div>
+{% if people %}<section class="section wrap"><div class="head"><h2>Lab members</h2></div>{% include "public/_people.html" %}</section>{% endif %}
+<section class="section wash"><div class="wrap join"><div><h2>How the lab works</h2></div><div class="prose">
+<ol><li><strong>Start from a farmer's question.</strong> Each study names who will use the answer.</li>
+<li><strong>Agree the method first.</strong> We write down what we will measure before we start.</li>
+<li><strong>Ask for consent.</strong> People choose whether to take part and can stop at any time.</li>
+<li><strong>Share the result.</strong> We tell the people who took part first, then publish it, including when an idea fails.</li></ol></div></div></section>
+{% endblock %}

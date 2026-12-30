@@ -1,0 +1,13 @@
+{% extends "panel/base.html" %}
+{% block title %}Home{% endblock %}
+{% block main %}<div class="head"><h1>Hello{% if user.first_name %}, {{ user.first_name }}{% endif %}</h1></div>
+<div class="two"><div>
+<section class="box"><h2>Share something</h2><form class="composer" method="post" enctype="multipart/form-data">{% csrf_token %}
+<input name="title" aria-label="Title" placeholder="Title" maxlength="140" required value="{{ form.title.value|default:'' }}"><textarea name="body" aria-label="Text" rows="4" placeholder="What is new at NCAICR?" required>{{ form.body.value|default:'' }}</textarea>
+<div class="field"><label for="id_photo">Photo (optional)</label>{{ form.photo }}</div>{% for field in form %}{% for e in field.errors %}<span class="error">{{ field.label }}: {{ e }}</span>{% endfor %}{% endfor %}
+<div class="actions"><button class="btn">Post to the website</button><button class="btn plain" name="draft" value="1">Save as draft</button></div></form></section>
+<section class="box"><h2>Latest posts</h2><ul class="plainlist">{% for p in posts %}<li><a href="{% url 'panel_edit' 'posts' p.pk %}">{{ p.title }}</a>{% if not p.is_published %} <span class="tag off">Draft</span>{% endif %}<span class="meta">{{ p.date|date:"j F Y" }}</span></li>{% empty %}<li>No posts yet.</li>{% endfor %}</ul></section></div>
+<div><section class="box"><h2>To do</h2><ul class="plainlist">{% if perms.core.view_application %}<li><a href="{% url 'panel_applications' %}?status=new">{{ new_applications }} new application{{ new_applications|pluralize }}</a></li>{% endif %}<li><a href="{% url 'panel_inbox' %}">{{ open_messages }} open message{{ open_messages|pluralize }}</a></li></ul></section>
+<section class="box"><h2>On the website</h2><ul class="plainlist">{% for name, n, key in counts %}<li><a href="{% url 'panel_list' key %}">{{ name }}</a>: {{ n }}</li>{% endfor %}</ul></section>
+<section class="box"><h2>Tool use, last 30 days</h2><ul class="plainlist">{% for t in tool_use %}<li>{{ t.tool|capfirst }}: {{ t.total }}</li>{% empty %}<li>No visits to the tools yet.</li>{% endfor %}</ul></section>
+<section class="box"><h2>Recent changes</h2><ul class="plainlist">{% for a in activity %}<li>{{ a.action }}<span class="meta">{{ a.user }}, {{ a.created_at|date:"j M, g:i A" }}</span></li>{% empty %}<li>Nothing yet.</li>{% endfor %}</ul></section></div></div>{% endblock %}

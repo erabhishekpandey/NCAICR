@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}News{% endblock %}
+{% block main %}
+<div class="title"><div class="wrap"><h1>News and articles</h1></div></div>
+<div class="section wrap">{% if not static_site %}<form class="search" role="search"><input type="search" name="q" value="{{ query }}" aria-label="Search news" placeholder="Search"><button class="btn plain">Search</button></form>{% endif %}
+{% if page.object_list %}<div class="cards">{% for item in page %}{% include "public/_card.html" %}{% endfor %}</div>{% include "_pager.html" %}
+{% else %}<p class="empty">{% if query %}Nothing matches “{{ query }}”. <a href="{% url 'news' %}">See all news</a>{% else %}No news yet.{% endif %}</p>{% endif %}</div>
+{% endblock %}

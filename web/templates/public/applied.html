@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}Application received{% endblock %}
+{% block main %}<div class="section wrap"><div class="narrow prose"><h1>Your application has arrived</h1><p>Your reference is <strong>{{ reference }}</strong>. Please write it down, and use it if you contact us about your application.</p><p>If there is a fit, we will email or call you.</p><p><a href="{% url 'home' %}">Back to the home page</a></p></div></div>{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "panel/base.html" %}
+{% block title %}{{ section.title }}{% endblock %}
+{% block main %}<div class="head"><h1>{{ section.title }}</h1><a class="btn" href="{% url 'panel_new' section.key %}">Add {{ section.one }}</a></div>
+<form class="search"><input type="search" name="q" value="{{ query }}" aria-label="Search" placeholder="Search"><button class="btn plain">Search</button></form>
+{% if rows.object_list %}<div class="tablebox"><table><thead><tr><th>Name</th>{% for name, label in section.columns %}<th class="extra">{{ label }}</th>{% endfor %}<th>Website</th><th></th></tr></thead><tbody>
+{% for r in rows %}<tr><td><a href="{% url 'panel_edit' section.key r.pk %}">{{ r }}</a></td>{% for name, label in section.columns %}<td class="extra">{% with v=r|attr:name %}{% if v.year %}{{ v|date:"j M Y" }}{% else %}{{ v|default_if_none:"" }}{% endif %}{% endwith %}</td>{% endfor %}
+<td><span class="tag{% if not r.is_published %} off{% endif %}">{% if r.is_published %}Showing{% else %}Hidden{% endif %}</span></td>
+<td><div class="rowact"><form method="post" action="{% url 'panel_toggle' section.key r.pk %}">{% csrf_token %}<button class="linkish">{% if r.is_published %}Hide{% else %}Show{% endif %}</button></form><a class="danger" href="{% url 'panel_delete' section.key r.pk %}">Delete</a></div></td></tr>{% endfor %}</tbody></table></div>{% include "_pager.html" with page=rows %}
+{% else %}<p class="empty">{% if query %}Nothing matches “{{ query }}”.{% else %}Nothing here yet. Add your first {{ section.one }}.{% endif %}</p>{% endif %}{% endblock %}

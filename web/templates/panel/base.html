@@ -1,0 +1,14 @@
+{% load static %}<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>{% block title %}Panel{% endblock %} | {{ site.short_name }} panel</title><link rel="icon" href="{% static 'favicon.png' %}">
+<link rel="stylesheet" href="{% static 'site.css' %}"><link rel="stylesheet" href="{% static 'panel.css' %}"><script defer src="{% static 'panel.js' %}"></script></head>
+<body class="panel-body"><a class="skip" href="#main">Skip to content</a>
+<div class="side"><div class="bar"><a class="brand" href="{% url 'panel_home' %}"><img src="{% static 'emblem.png' %}" alt="" width="44" height="44">Panel</a><button class="menu" type="button" aria-expanded="false">Menu</button></div>
+<nav aria-label="Panel">{% with p=request.path %}<ul>
+<li><a href="{% url 'panel_home' %}"{% if p == '/panel/' %} aria-current="page"{% endif %}>Home</a></li>
+{% if perms.core.view_application %}<li><a href="{% url 'panel_applications' %}"{% if p|slice:':20' == '/panel/applications/' %} aria-current="page"{% endif %}>Applications {% if new_applications %}<b>{{ new_applications }} new</b>{% endif %}</a></li>{% endif %}
+<li><a href="{% url 'panel_inbox' %}"{% if p == '/panel/messages/' %} aria-current="page"{% endif %}>Messages {% if open_messages %}<b>{{ open_messages }}</b>{% endif %}</a></li></ul>
+<p>Content</p><ul>{% for key, title in menu %}<li><a href="{% url 'panel_list' key %}"{% if section.key == key %} aria-current="page"{% endif %}>{{ title }}</a></li>{% endfor %}</ul>
+<p>Manage</p><ul>{% if user.is_superuser %}<li><a href="{% url 'panel_settings' %}"{% if p == '/panel/settings/' %} aria-current="page"{% endif %}>Website settings</a></li><li><a href="{% url 'panel_people' %}"{% if p|slice:':14' == '/panel/people/' %} aria-current="page"{% endif %}>Staff logins</a></li>{% endif %}
+<li><a href="{% url 'panel_password' %}">Change my password</a></li><li><a href="{% url 'home' %}">View the website</a></li>
+<li><form method="post" action="{% url 'panel_logout' %}">{% csrf_token %}<button>Log out</button></form></li></ul>{% endwith %}</nav></div>
+<main class="work" id="main">{% for message in messages %}<p class="flash {{ message.tags }}" role="status">{{ message }}</p>{% endfor %}{% block main %}{% endblock %}</main></body></html>

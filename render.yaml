@@ -1,0 +1,28 @@
+# One-step setup for render.com (New > Blueprint). See web/README.md.
+services:
+  - type: web
+    name: ncaicr
+    runtime: python
+    region: singapore
+    plan: starter
+    buildCommand: cd web && pip install -r requirements.txt && SECRET_KEY=build python manage.py collectstatic --noinput
+    startCommand: cd web && python manage.py setup_site && gunicorn ncaicr.wsgi --workers 2 --threads 4 --timeout 150
+    healthCheckPath: /robots.txt
+    autoDeployTrigger: commit
+    disk:
+      name: data
+      mountPath: /var/ncaicr
+      sizeGB: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      - key: DATA_DIR
+        value: /var/ncaicr
+      - key: SECRET_KEY
+        generateValue: true
+      - key: CLIENT_IP_HEADER
+        value: CF-Connecting-IP
+      - key: OWNER_USERNAME
+        sync: false
+      - key: OWNER_PASSWORD
+        sync: false

@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}Page not found{% endblock %}
+{% block main %}<div class="section wrap"><div class="narrow prose"><h1>We can't find that page</h1><p>It may have moved. Try the <a href="{% url 'home' %}">home page</a>, our <a href="{% url 'tools' %}">farming tools</a> or the <a href="{% url 'news' %}">news</a>.</p></div></div>{% endblock %}

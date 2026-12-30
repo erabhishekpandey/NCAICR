@@ -1,0 +1,1 @@
+<div class="partners">{% for p in partners %}{% if p.link %}<a href="{{ p.link }}">{% endif %}{% if p.logo %}<img src="{{ p.logo.url }}" alt="{{ p.name }}">{% else %}<strong>{{ p.name }}</strong>{% endif %}{% if p.link %}</a>{% endif %}{% endfor %}</div>

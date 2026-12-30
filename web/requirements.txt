@@ -1,0 +1,8 @@
+Django>=6.1,<6.2
+anthropic>=2.25,<3
+gunicorn>=27,<28
+Markdown>=3.11,<4
+nh3>=0.3.8,<0.4
+pillow>=13,<14
+requests>=2.34,<3
+whitenoise>=6.12,<7

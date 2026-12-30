@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}AI agriculture consultant{% endblock %}
+{% block description %}Ask an AI consultant about crops, soil, water and climate in Nepal, in Nepali or English.{% endblock %}
+{% block main %}
+<div class="title"><div class="wrap"><a class="crumb" href="{% url 'tools' %}">Farming tools</a><h1>AI agriculture consultant</h1><p>Ask in Nepali or English. <span lang="ne">नेपालीमा पनि सोध्न सक्नुहुन्छ।</span></p></div></div>
+<div class="section wrap split"><div>
+{% if enabled %}
+{% if chat %}<div class="chat">{% for question, answer in chat %}<div class="asked"{% if forloop.last %} id="latest"{% endif %}>{{ question }}</div><div class="reply">{{ answer }}</div>{% endfor %}</div>{% endif %}
+<form method="post" class="form" data-busy="Thinking…">{% csrf_token %}{% include "_field.html" with field=form.place wide=1 %}
+<div class="field wide"><label for="id_question">{% if chat %}Ask a follow-up{% else %}Your question{% endif %}</label><textarea name="question" id="id_question" rows="4" maxlength="{{ max_question }}" required>{{ draft }}</textarea><small>Say your crop, its age and what you see. Leave out names and phone numbers.</small></div>
+<div class="wide actions"><button class="btn" type="submit">Ask</button></div></form>
+{% if chat %}<form method="post" action="{% url 'advisor_clear' %}">{% csrf_token %}<p><button class="btn plain">Clear this conversation</button></p></form>
+{% else %}<div class="examples"><strong>For example</strong>{% for e in examples %}<button type="button" data-example>{{ e }}</button>{% endfor %}</div>{% endif %}
+{% else %}<div class="empty"><p><strong>The AI consultant opens soon.</strong></p><p>Until then, <a href="{% url 'contact' %}?subject=Farming%20question">send your question to our team</a>, or use the <a href="{% url 'crop_calendar' %}">crop calendar</a> and <a href="{% url 'climate' %}">climate risk outlook</a>.</p></div>{% endif %}
+</div>
+<div class="facts"><h3>Before you rely on an answer</h3><p>The consultant is an AI model and can be wrong. Check with your local agriculture section before you spend money or spray.</p><p>For pesticide poisoning, get medical help at once.</p>{% if not static_site %}<p><a href="/pages/privacy/">What happens to your question</a></p>{% endif %}</div></div>
+{% endblock %}
