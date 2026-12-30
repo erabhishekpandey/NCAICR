@@ -40,6 +40,9 @@ if DEBUG:
     ALLOWED_HOSTS += ["localhost", "127.0.0.1", "testserver"]
 CSRF_TRUSTED_ORIGINS = [f"https://{h}" for h in ALLOWED_HOSTS if h[0].isalpha()]
 
+# True only while "manage.py export_site" writes the GitHub Pages copy.
+STATIC_SITE = False
+
 INSTALLED_APPS = [
     "django.contrib.auth",
     "django.contrib.contenttypes",

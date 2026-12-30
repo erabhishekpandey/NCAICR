@@ -182,6 +182,21 @@ class PublicTests(SiteCase):
             self.assertEqual(self.client.get(path).status_code, 404)
 
 
+class PagesCopyTests(SiteCase):
+    def test_copy_has_no_dead_forms_or_server_links(self):
+        with tempfile.TemporaryDirectory() as folder:
+            call_command("export_site", url="https://x.example/NCAICR/", out=Path(folder), stdout=io.StringIO())
+            pages = {p.relative_to(folder).as_posix(): p.read_text() for p in Path(folder).rglob("*.html")}
+        self.assertGreater(len(pages), 40)
+        for name, text in pages.items():
+            for bad in ('method="post"', "localhost", "/panel/", 'href="/"'):
+                self.assertNotIn(bad, text, name)
+        self.assertIn("mailto:ncaicr.org@gmail.com?subject=Internship",
+                      pages["opportunities/internship-applications/index.html"])
+        self.assertIn("url=contact/", pages["contact.html"])
+        self.assertIn('href="/NCAICR/static/site.css"', pages["404.html"])
+
+
 class ApplicationTests(SiteCase):
     def apply(self, kind="internship", cv=b"%PDF-1.4 test", name="cv.pdf", **extra):
         opening = m.Opening.objects.get(kind=kind)

@@ -10,11 +10,16 @@ from . import agri, charts
 from .forms import FertiliserForm, IrrigationForm, PlaceForm, SolarForm
 from .models import CropWindow
 from .services import count_tool, too_many
-from .views import TOOLS, normal_rain_chart
+from .views import normal_rain_chart, tools_for_page
+
+
+def browser_data(*names, **extra):
+    """Data for the GitHub Pages copy, where the browser does the calculations."""
+    return {**agri.browser_data(*names), **extra} if settings.STATIC_SITE else None
 
 
 def index(request):
-    return render(request, "tools/index.html", {"tools": TOOLS})
+    return render(request, "tools/index.html", {"tools": tools_for_page()})
 
 
 def crop_calendar(request):
@@ -46,18 +51,22 @@ def crop_calendar(request):
         "table": table, "zones": zones.choices, "zone": zone, "zone_name": zones(zone).label,
         "kinds": CropWindow.Kind.choices, "kind": kind, "month": month,
         "months": list(enumerate(agri.MONTHS, 1)), "now": now,
+        "tool_data": browser_data(crops=list(CropWindow.objects.public().values(
+            "crop", "crop_nepali", "kind", "zone", "sow_from", "sow_to", "harvest_from", "harvest_to", "note",
+            "source_name", "source_link"))),
         "sources": sorted({(t["row"].source_name, t["row"].source_link) for t in table}),
     })
 
 
 def climate(request):
     place = agri.get_place(request.GET.get("place", "itahari"))
-    days = agri.fetch_forecast(place)
+    days = None if settings.STATIC_SITE else agri.fetch_forecast(place)
     context = {
         "form": PlaceForm(initial={"place": place["key"]}), "place": place,
         "days": days, "chart": normal_rain_chart(place, timezone.localdate().month - 1),
         "normals": [{"month": m, "rain": r, "tmax": hi, "tmin": lo} for m, r, hi, lo in
                     zip(agri.MONTHS, place["rain"], place["tmax"], place["tmin"])],
+        "tool_data": browser_data("places", "levels", "forecast_url", "forecast_fields"),
         "year_total": sum(place["rain"]), "agri": agri, "climate": agri.climate(),
         "monsoon_share": round(100 * sum(place["rain"][5:9]) / sum(place["rain"])),
     }
@@ -81,7 +90,8 @@ def fertiliser(request):
         result.update(area=area, n=d["n"], p=d["p"], k=d["k"], source=agri.DOSES.get(d["crop"]))
         result["conversions"] = [(name, area / size) for name, size in agri.LAND_UNITS.values()]
         count_tool("fertiliser")
-    return render(request, "tools/fertiliser.html", {"form": form, "result": result, "doses": agri.DOSES})
+    return render(request, "tools/fertiliser.html", {"form": form, "result": result, "doses": agri.DOSES,
+                                                     "tool_data": browser_data("units", "doses")})
 
 
 def irrigation(request):
@@ -97,7 +107,10 @@ def irrigation(request):
         result = agri.irrigation(place, d["month"], d["crop"], d["stage"], d["method"], area,
                                  d["flow"], d["percolation"] or 0)
         count_tool("irrigation")
-    return render(request, "tools/irrigation.html", {"form": form, "result": result, "place": place})
+    return render(request, "tools/irrigation.html", {
+        "form": form, "result": result, "place": place,
+        "tool_data": browser_data("places", "units", "kc", "methods", "days", "mid_month_day"),
+    })
 
 
 def solar(request):

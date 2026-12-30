@@ -3,7 +3,7 @@
 {% block description %}Work out kilos of urea, DAP and potash for your ropani, kattha or bigha.{% endblock %}
 {% block main %}
 <div class="title"><div class="wrap"><a class="crumb" href="{% url 'tools' %}">Farming tools</a><h1>Fertiliser calculator</h1><p>A soil test gives the best dose. If you have one, choose “Another crop or my soil test” and enter its figures.</p></div></div>
-<div class="section wrap tool"><form class="form" data-custom-crop>{% if form.non_field_errors %}<div class="errors">{{ form.non_field_errors.0 }}</div>{% endif %}{% for field in form %}{% include "_field.html" %}{% endfor %}<button class="btn">Calculate</button></form>
+<div class="section wrap tool"><form class="form" data-custom-crop{% if static_site %} data-tool="fertiliser"{% endif %}>{% if form.non_field_errors %}<div class="errors">{{ form.non_field_errors.0 }}</div>{% endif %}{% for field in form %}{% include "_field.html" %}{% endfor %}<button class="btn">Calculate</button></form>
 {% if result %}<div class="answer"><h2>For the whole crop</h2><dl class="big"><div><dt>Urea</dt><dd>{{ result.urea|floatformat:1 }} <small>kg</small></dd></div><div><dt>DAP</dt><dd>{{ result.dap|floatformat:1 }} <small>kg</small></dd></div><div><dt>Potash (MOP)</dt><dd>{{ result.mop|floatformat:1 }} <small>kg</small></dd></div></dl>
 <p>Put all the DAP and potash in the soil at planting. Split the urea: part at planting or soon after, and the rest in one or two top dressings while the crop is growing. Legumes need little or no urea.</p>
 {% if result.extra_n > 0.05 %}<p>The DAP alone gives {{ result.extra_n|floatformat:1 }} kg more nitrogen than the dose, so you need no urea.</p>{% endif %}

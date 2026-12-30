@@ -282,3 +282,16 @@ def solar_pump(litres_day, head_m, sun_hours, pump_eff=0.40, system_eff=0.75):
         "hydraulic_wh": hydraulic_wh, "electric_wh": electric_wh, "watts": watts,
         "flow_lpm": litres_day / (sun_hours * 60),
     }
+
+
+# ---------------------------------------------------------------- GitHub Pages copy
+
+def browser_data(*names):
+    """What static/pages.js needs to do these calculations in the browser."""
+    data = {
+        "places": places(), "units": LAND_UNITS, "doses": DOSES, "kc": KC, "methods": METHODS, "days": DAYS,
+        "mid_month_day": MID_MONTH_DAY, "forecast_url": FORECAST_URL, "forecast_fields": FORECAST_FIELDS,
+        "levels": {"extreme": DHM_24H_MM, "heavy": HEAVY_RAIN_MM, "hot": HOT_C, "very_hot": VERY_HOT_C,
+                   "cold": COLD_C, "wind": WIND_KMH, "dry_day": DRY_DAY_MM, "dry_spell": DRY_SPELL_DAYS},
+    }
+    return {name: data[name] for name in names}

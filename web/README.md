@@ -1,6 +1,6 @@
 # NCAICR website with admin panel
 
-This folder holds the new website. It is written in Python (Django). The older pages in the folder above are separate and keep working until you switch.
+This folder holds the new website. It is written in Python (Django). The pages in the folder above are a copy of it for GitHub Pages, without the parts that need a server.
 
 GitHub Pages can only show fixed pages. It can't run Python, store applications or offer a login, so this site needs a Python host.
 

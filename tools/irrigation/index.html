@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Irrigation planner | NCAICR</title>
+<meta name="description" content="How much water your crop needs this month in Nepal, and how long to run your pump.">
+<meta property="og:title" content="Nepal Centre for Agricultural Innovation and Climate Resilience">
+<meta property="og:site_name" content="NCAICR">
+<meta property="og:image" content="https://erabhishekpandey.github.io/NCAICR/static/emblem.png">
+<meta name="theme-color" content="#0d3b25">
+<link rel="icon" href="../../static/favicon.png">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+<script defer src="../../static/pages.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="../../"><img src="../../static/emblem.png" alt="" width="52" height="52">NCAICR</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Main">
+    
+    <a href="../../about/">About</a>
+    <a href="../../team/">Team</a>
+    <a href="../../projects/">Projects</a>
+    <a href="../../tools/" aria-current="page">Farming tools</a>
+    <a href="../../lab/">Research lab</a>
+    <a href="../../news/">News</a>
+    <a href="../../opportunities/">Join us</a>
+    <a class="btn" href="../../contact/">Contact</a>
+    
+  </nav>
+</div></header>
+<main id="main">
+
+
+<div class="title"><div class="wrap"><a class="crumb" href="../../tools/">Farming tools</a><h1>Irrigation planner</h1><p>Based on normal weather for the month. After good rain you need less, in a hot dry week more.</p></div></div>
+<div class="section wrap tool"><form class="form" data-rice data-tool="irrigation"><div class="field">
+  <label for="id_place">Weather station</label>
+  
+  <select name="place" id="id_place">
+  <optgroup label="Koshi Province">
+  <option value="itahari" selected>Itahari (Tarahara)</option>
+
+  <option value="biratnagar">Biratnagar</option>
+
+  <option value="dharan">Dharan</option>
+
+  <option value="dhankuta">Dhankuta</option>
+
+  <option value="taplejung">Phungling</option>
+
+  <option value="okhaldhunga">Okhaldhunga</option>
+
+  </optgroup>
+  <optgroup label="Madhesh Province">
+  <option value="janakpur">Janakpur</option>
+
+  <option value="simara">Simara</option>
+
+  </optgroup>
+  <optgroup label="Bagmati Province">
+  <option value="kathmandu">Kathmandu</option>
+
+  <option value="rampur">Bharatpur (Rampur)</option>
+
+  </optgroup>
+  <optgroup label="Gandaki Province">
+  <option value="pokhara">Pokhara</option>
+
+  <option value="jomsom">Jomsom</option>
+
+  </optgroup>
+  <optgroup label="Lumbini Province">
+  <option value="bhairahawa">Siddharthanagar</option>
+
+  <option value="nepalgunj">Nepalgunj</option>
+
+  </optgroup>
+  <optgroup label="Karnali Province">
+  <option value="surkhet">Birendranagar</option>
+
+  </optgroup>
+  <optgroup label="Sudurpashchim Province">
+  <option value="dhangadhi">Dhangadhi</option>
+
+  <option value="dipayal">Dipayal</option>
+
+  <option value="dadeldhura">Dadeldhura</option>
+
+  </optgroup>
+</select>
+  
+  
+</div>
+<div class="field">
+  <label for="id_month">Month</label>
+  
+  <select name="month" id="id_month">
+  <option value="1">Jan</option>
+
+  <option value="2">Feb</option>
+
+  <option value="3">Mar</option>
+
+  <option value="4">Apr</option>
+
+  <option value="5">May</option>
+
+  <option value="6">Jun</option>
+
+  <option value="7">Jul</option>
+
+  <option value="8">Aug</option>
+
+  <option value="9">Sep</option>
+
+  <option value="10">Oct</option>
+
+  <option value="11">Nov</option>
+
+  <option value="12" selected>Dec</option>
+
+</select>
+  
+  
+</div>
+<div class="field">
+  <label for="id_crop">Crop</label>
+  
+  <select name="crop" id="id_crop">
+  <option value="rice">Rice (flooded)</option>
+
+  <option value="wheat" selected>Wheat</option>
+
+  <option value="maize">Maize</option>
+
+  <option value="potato">Potato</option>
+
+  <option value="tomato">Tomato</option>
+
+  <option value="cauliflower">Cauliflower or cabbage</option>
+
+  <option value="cucumber">Cucumber</option>
+
+  <option value="bean">Green bean</option>
+
+  <option value="chilli">Chilli</option>
+
+  <option value="lentil">Lentil</option>
+
+</select>
+  
+  
+</div>
+<div class="field">
+  <label for="id_stage">Crop stage</label>
+  
+  <select name="stage" id="id_stage">
+  <option value="ini">Just planted</option>
+
+  <option value="mid" selected>Full growth and flowering</option>
+
+  <option value="end">Ripening</option>
+
+</select>
+  
+  
+</div>
+<div class="field">
+  <label for="id_area">Land area</label>
+  
+  <input type="number" name="area" value="10" min="0.01" max="100000" step="any" required id="id_area">
+  
+  
+</div>
+<div class="field">
+  <label for="id_unit">Unit</label>
+  
+  <select name="unit" id="id_unit">
+  <option value="ropani">Ropani</option>
+
+  <option value="aana">Aana</option>
+
+  <option value="bigha">Bigha</option>
+
+  <option value="kattha" selected>Kattha</option>
+
+  <option value="dhur">Dhur</option>
+
+  <option value="hectare">Hectare</option>
+
+  <option value="sqm">Square metre</option>
+
+</select>
+  
+  
+</div>
+<div class="field">
+  <label for="id_method">Irrigation method</label>
+  
+  <select name="method" id="id_method">
+  <option value="surface">Furrow or flooding</option>
+
+  <option value="sprinkler">Sprinkler</option>
+
+  <option value="drip">Drip</option>
+
+</select>
+  
+  
+</div>
+<div class="field">
+  <label for="id_flow">Pump flow, litres a minute (optional)</label>
+  
+  <input type="number" name="flow" min="1" max="20000" step="any" aria-describedby="id_flow_helptext" id="id_flow">
+  <small>Time how long your pump takes to fill a bucket or drum.</small>
+  
+</div>
+<div class="field">
+  <label for="id_percolation">Rice only: water lost into the soil, mm a day</label>
+  
+  <input type="number" name="percolation" value="5" min="0" max="20" step="any" aria-describedby="id_percolation_helptext" id="id_percolation">
+  <small>Lower for clay soil, higher for sandy soil.</small>
+  
+</div>
+<button class="btn">Calculate</button></form>
+<div class="answer"><h2>Know your pump's flow</h2><p>Fill a 200-litre drum and time it. If it takes 5 minutes, the flow is 40 litres a minute. Enter that number to get pump hours.</p></div>
+</div>
+</main>
+<footer><div class="wrap">
+  <div class="cols">
+    <div>
+      <a class="brand" href="../../"><img src="../../static/emblem.png" alt="" width="52" height="52">NCAICR</a>
+      <p>Nepal Centre for Agricultural Innovation and Climate Resilience</p><p lang="ne">नेपाल कृषि नवप्रवर्तन तथा जलवायु उत्थानशील केन्द्र</p>
+    </div>
+    <div><h2>Our work</h2><ul>
+      <li><a href="../../projects/">Projects</a></li><li><a href="../../tools/">Farming tools</a></li>
+      <li><a href="../../resources/">Resources</a></li><li><a href="../../events/">Events</a></li>
+      <li><a href="../../gallery/">Photos</a></li></ul></div>
+    <div><h2>Organisation</h2><ul>
+      <li><a href="../../about/">About us</a></li><li><a href="../../opportunities/">Internships</a></li>
+      <li><a href="../../pages/privacy/">Privacy</a></li>
+      </ul></div>
+    <div><h2>Contact</h2><ul>
+      <li>Itahari-05, Sunsari, Koshi Province, Nepal</li><li><a href="mailto:ncaicr.org@gmail.com">ncaicr.org@gmail.com</a></li>
+      <li><a href="tel:+9779843708569">+977 9843708569</a></li>
+      </ul></div>
+  </div>
+  <div class="end"><span>© 2026 NCAICR</span><span>Registered non-profit, Nepal</span></div>
+</div></footer>
+<script id="tool-data" type="application/json">{"places": [{"key": "itahari", "name": "Itahari (Tarahara)", "district": "Sunsari", "province": "Koshi", "lat": 26.7, "lon": 87.26, "zone": "terai", "tmax": [22.7, 25.7, 30.9, 33.2, 33.3, 32.8, 32.2, 32.4, 32.2, 31.4, 28.9, 25.3], "tmin": [8.5, 10.5, 15.6, 18.9, 23.3, 24.8, 25.4, 25.4, 24.2, 20.7, 14.5, 10.3], "rain": [16.5, 13.2, 20.7, 69.6, 174.5, 295.1, 538.2, 376.0, 294.9, 93.8, 14.1, 13.0], "source": "https://en.wikipedia.org/wiki/Itahari"}, {"key": "biratnagar", "name": "Biratnagar", "district": "Morang", "province": "Koshi", "lat": 26.48, "lon": 87.26, "zone": "terai", "tmax": [22.3, 26.3, 31.1, 33.9, 33.6, 33.1, 32.6, 33.0, 32.6, 31.9, 29.5, 25.3], "tmin": [9.2, 11.5, 15.9, 20.8, 23.5, 25.3, 25.9, 26.0, 25.0, 21.4, 15.5, 10.9], "rain": [11.1, 11.0, 16.8, 58.8, 172.0, 306.2, 475.6, 353.1, 269.1, 75.7, 3.8, 4.3], "source": "https://en.wikipedia.org/wiki/Biratnagar"}, {"key": "dharan", "name": "Dharan", "district": "Sunsari", "province": "Koshi", "lat": 26.81, "lon": 87.28, "zone": "terai", "tmax": [22.8, 26.0, 30.4, 32.8, 32.7, 32.4, 31.9, 32.3, 31.9, 31.0, 28.4, 25.0], "tmin": [11.2, 14.3, 17.9, 21.3, 22.7, 24.1, 24.5, 24.6, 23.7, 20.9, 16.9, 13.3], "rain": [10.4, 14.2, 29.9, 71.5, 162.3, 317.8, 547.6, 461.0, 344.5, 121.2, 12.7, 3.9], "source": "https://en.wikipedia.org/wiki/Dharan"}, {"key": "dhankuta", "name": "Dhankuta", "district": "Dhankuta", "province": "Koshi", "lat": 26.98, "lon": 87.35, "zone": "midhill", "tmax": [18.7, 20.4, 24.0, 26.6, 27.4, 27.9, 27.7, 28.0, 27.5, 26.1, 23.3, 20.4], "tmin": [6.9, 9.2, 12.8, 15.8, 18.0, 20.3, 20.7, 20.5, 19.4, 15.8, 11.7, 8.4], "rain": [11.7, 15.4, 26.9, 52.9, 113.7, 143.6, 239.0, 160.6, 120.4, 35.2, 10.9, 6.4], "source": "https://en.wikipedia.org/wiki/Dhankuta"}, {"key": "taplejung", "name": "Phungling", "district": "Taplejung", "province": "Koshi", "lat": 27.35, "lon": 87.67, "zone": "midhill", "tmax": [14.6, 16.6, 20.3, 23.0, 24.0, 25.3, 25.3, 25.6, 24.6, 22.7, 19.5, 16.2], "tmin": [4.1, 6.2, 9.4, 12.2, 14.6, 17.4, 18.2, 17.9, 16.8, 12.9, 8.8, 5.6], "rain": [17.6, 26.8, 48.6, 141.9, 232.5, 296.8, 387.5, 414.3, 255.5, 72.9, 12.1, 7.9], "source": "https://en.wikipedia.org/wiki/Phungling"}, {"key": "okhaldhunga", "name": "Okhaldhunga", "district": "Okhaldhunga", "province": "Koshi", "lat": 27.32, "lon": 86.5, "zone": "midhill", "tmax": [15.8, 18.1, 21.8, 24.6, 25.2, 25.4, 24.9, 25.1, 24.6, 23.6, 20.8, 17.4], "tmin": [5.3, 7.1, 10.5, 13.6, 15.3, 17.2, 17.7, 17.6, 16.6, 13.7, 10.0, 6.7], "rain": [12.0, 14.9, 25.8, 66.5, 153.0, 292.9, 417.8, 416.0, 265.0, 61.2, 8.0, 8.2], "source": "https://en.wikipedia.org/wiki/Okhaldhunga"}, {"key": "janakpur", "name": "Janakpur", "district": "Dhanusha", "province": "Madhesh", "lat": 26.73, "lon": 85.93, "zone": "terai", "tmax": [21.6, 26.2, 31.4, 34.9, 34.8, 34.1, 32.8, 33.0, 32.7, 31.9, 29.5, 24.6], "tmin": [9.2, 11.7, 15.8, 20.9, 24.2, 26.1, 26.5, 26.7, 25.7, 22.2, 15.7, 11.0], "rain": [12.1, 8.3, 13.2, 54.6, 123.7, 259.4, 437.9, 319.1, 179.6, 54.3, 1.4, 2.8], "source": "https://en.wikipedia.org/wiki/Janakpur"}, {"key": "simara", "name": "Simara", "district": "Bara", "province": "Madhesh", "lat": 27.16, "lon": 84.98, "zone": "terai", "tmax": [21.1, 25.8, 31.0, 35.1, 35.2, 34.5, 33.0, 33.1, 32.8, 31.9, 29.0, 24.1], "tmin": [7.7, 9.9, 13.8, 19.2, 23.2, 25.3, 25.7, 25.6, 24.4, 20.1, 13.9, 9.5], "rain": [14.1, 15.7, 17.3, 41.8, 135.5, 272.1, 549.5, 422.0, 254.8, 68.0, 4.5, 7.7], "source": "https://en.wikipedia.org/wiki/Pipara_Simara"}, {"key": "kathmandu", "name": "Kathmandu", "district": "Kathmandu", "province": "Bagmati", "lat": 27.7, "lon": 85.36, "zone": "midhill", "tmax": [19.2, 22.1, 26.0, 28.6, 29.2, 29.5, 28.7, 29.0, 28.6, 27.2, 23.6, 20.2], "tmin": [2.8, 5.3, 8.8, 12.3, 16.1, 19.3, 20.3, 20.2, 18.8, 13.9, 8.4, 4.2], "rain": [15.2, 23.6, 38.0, 62.9, 128.8, 241.4, 384.1, 342.7, 207.8, 43.3, 6.4, 7.8], "source": "https://en.wikipedia.org/wiki/Kathmandu"}, {"key": "rampur", "name": "Bharatpur (Rampur)", "district": "Chitwan", "province": "Bagmati", "lat": 27.65, "lon": 84.35, "zone": "terai", "tmax": [22.1, 26.1, 31.5, 35.4, 36.1, 34.9, 33.5, 33.6, 33.2, 32.0, 28.4, 24.0], "tmin": [8.1, 9.7, 13.3, 18.0, 22.0, 24.6, 25.3, 25.4, 24.3, 19.8, 13.4, 9.1], "rain": [18.1, 14.6, 21.9, 55.6, 165.3, 342.4, 573.3, 438.3, 276.7, 77.2, 8.8, 17.5], "source": "https://en.wikipedia.org/wiki/Bharatpur,_Nepal"}, {"key": "pokhara", "name": "Pokhara", "district": "Kaski", "province": "Gandaki", "lat": 28.2, "lon": 83.98, "zone": "midhill", "tmax": [19.9, 22.7, 27.1, 30.0, 30.4, 30.8, 30.4, 30.5, 29.9, 27.9, 24.4, 21.0], "tmin": [7.1, 9.7, 13.1, 16.1, 18.7, 21.2, 22.4, 22.3, 21.1, 17.2, 12.3, 8.3], "rain": [21.6, 35.1, 63.7, 141.7, 354.7, 648.2, 941.0, 839.4, 635.0, 159.2, 17.2, 11.5], "source": "https://en.wikipedia.org/wiki/Pokhara"}, {"key": "jomsom", "name": "Jomsom", "district": "Mustang", "province": "Gandaki", "lat": 28.78, "lon": 83.72, "zone": "highhill", "tmax": [10.4, 11.8, 15.2, 18.6, 20.6, 22.6, 22.8, 22.6, 21.3, 18.0, 14.8, 12.3], "tmin": [-1.9, -0.6, 2.0, 4.4, 7.8, 12.1, 14.1, 13.8, 11.5, 5.5, 1.5, -1.2], "rain": [14.4, 21.2, 30.4, 21.4, 18.6, 31.8, 46.8, 43.9, 36.0, 18.2, 4.6, 5.1], "source": "https://en.wikipedia.org/wiki/Jomsom"}, {"key": "bhairahawa", "name": "Siddharthanagar", "district": "Rupandehi", "province": "Lumbini", "lat": 27.51, "lon": 83.42, "zone": "terai", "tmax": [20.1, 25.4, 31.3, 36.2, 36.6, 35.5, 33.5, 33.7, 33.4, 32.6, 29.1, 23.5], "tmin": [8.7, 10.9, 14.7, 20.2, 23.9, 25.9, 26.3, 26.0, 24.9, 20.6, 14.6, 10.2], "rain": [20.8, 27.8, 18.7, 30.4, 87.6, 254.7, 497.4, 399.7, 216.8, 65.5, 4.9, 8.2], "source": "https://en.wikipedia.org/wiki/Siddharthanagar"}, {"key": "nepalgunj", "name": "Nepalgunj", "district": "Banke", "province": "Lumbini", "lat": 28.05, "lon": 81.62, "zone": "terai", "tmax": [20.1, 25.5, 31.2, 36.6, 38.0, 36.6, 33.8, 33.6, 33.3, 31.8, 28.3, 23.1], "tmin": [7.8, 10.1, 13.8, 18.9, 23.0, 25.4, 25.8, 25.6, 24.6, 19.8, 13.8, 9.4], "rain": [22.8, 22.7, 15.7, 20.3, 59.4, 209.4, 482.9, 397.4, 186.3, 46.9, 3.5, 8.1], "source": "https://en.wikipedia.org/wiki/Nepalgunj"}, {"key": "surkhet", "name": "Birendranagar", "district": "Surkhet", "province": "Karnali", "lat": 28.59, "lon": 81.64, "zone": "midhill", "tmax": [20.5, 23.4, 28.4, 33.4, 34.7, 33.6, 31.2, 31.1, 30.9, 29.3, 25.6, 21.9], "tmin": [5.2, 8.1, 11.9, 16.6, 20.5, 23.0, 23.6, 23.4, 21.7, 15.9, 10.4, 6.1], "rain": [39.3, 48.1, 28.8, 27.1, 80.6, 247.7, 464.9, 407.3, 168.7, 30.9, 6.1, 13.5], "source": "https://en.wikipedia.org/wiki/Birendranagar"}, {"key": "dhangadhi", "name": "Dhangadhi", "district": "Kailali", "province": "Sudurpashchim", "lat": 28.75, "lon": 80.58, "zone": "terai", "tmax": [19.9, 24.9, 30.6, 36.2, 37.6, 36.3, 33.2, 32.9, 32.7, 31.8, 27.9, 23.0], "tmin": [7.4, 9.8, 13.4, 18.1, 22.7, 25.4, 25.8, 25.6, 24.2, 19.0, 12.9, 8.5], "rain": [27.9, 30.4, 20.7, 20.2, 69.3, 251.5, 531.5, 534.2, 300.8, 49.9, 2.9, 12.0], "source": "https://en.wikipedia.org/wiki/Dhangadhi"}, {"key": "dipayal", "name": "Dipayal", "district": "Doti", "province": "Sudurpashchim", "lat": 29.25, "lon": 80.94, "zone": "midhill", "tmax": [22.3, 25.4, 30.0, 34.6, 36.7, 36.5, 34.1, 33.8, 33.4, 31.6, 27.6, 23.7], "tmin": [5.0, 7.9, 11.1, 15.5, 19.6, 23.1, 24.4, 23.9, 22.2, 16.5, 10.4, 5.9], "rain": [45.7, 50.9, 34.8, 36.7, 68.0, 165.0, 230.6, 224.8, 142.6, 39.1, 4.9, 11.2], "source": "https://en.wikipedia.org/wiki/Dipayal_Silgadhi"}, {"key": "dadeldhura", "name": "Dadeldhura", "district": "Dadeldhura", "province": "Sudurpashchim", "lat": 29.3, "lon": 80.58, "zone": "midhill", "tmax": [14.6, 16.2, 20.4, 24.2, 26.3, 26.4, 24.6, 24.4, 24.3, 22.7, 19.5, 16.6], "tmin": [3.7, 5.2, 8.6, 12.2, 14.6, 16.7, 17.5, 17.3, 15.7, 11.7, 7.9, 5.1], "rain": [50.4, 65.2, 50.2, 46.2, 82.0, 183.1, 327.8, 309.5, 183.2, 31.7, 7.5, 13.4], "source": "https://en.wikipedia.org/wiki/Dadeldhura_District"}], "units": {"ropani": ["Ropani", 508.72], "aana": ["Aana", 31.795], "bigha": ["Bigha", 6772.63], "kattha": ["Kattha", 338.6315], "dhur": ["Dhur", 16.931575], "hectare": ["Hectare", 10000.0], "sqm": ["Square metre", 1.0]}, "kc": {"rice": ["Rice (flooded)", 1.05, 1.2, 0.9], "wheat": ["Wheat", 0.3, 1.15, 0.4], "maize": ["Maize", 0.3, 1.2, 0.6], "potato": ["Potato", 0.5, 1.15, 0.75], "tomato": ["Tomato", 0.6, 1.15, 0.8], "cauliflower": ["Cauliflower or cabbage", 0.7, 1.05, 0.95], "cucumber": ["Cucumber", 0.6, 1.0, 0.75], "bean": ["Green bean", 0.5, 1.05, 0.9], "chilli": ["Chilli", 0.6, 1.05, 0.9], "lentil": ["Lentil", 0.4, 1.1, 0.3]}, "methods": {"surface": ["Furrow or flooding", 0.6], "sprinkler": ["Sprinkler", 0.75], "drip": ["Drip", 0.9]}, "days": [31, 28.25, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31], "mid_month_day": [15, 46, 75, 105, 135, 166, 196, 227, 258, 288, 319, 349]}</script>
+</body></html>

@@ -14,6 +14,7 @@ from django.utils._os import safe_join
 from django.views.decorators.http import require_GET
 
 from . import agri, charts
+from .first_content import STATIC_PRIVACY
 from .forms import ApplicationForm, MessageForm
 from .models import (
     Event, FocusArea, GalleryPhoto, LabTheme, Opening, Page, Partner, Post, Project, Resource, TeamMember,
@@ -46,11 +47,34 @@ def normal_rain_chart(place, highlight=None):
     return charts.bars(rows, "mm", f"Normal monthly rainfall at {place['name']}", highlight=highlight)
 
 
+def tools_for_page():
+    """The cards of the tools. The GitHub Pages copy has no server for the AI consultant."""
+    if not settings.STATIC_SITE:
+        return TOOLS
+    later = {"text": "Opens soon. It will answer questions about your crop, soil or water in Nepali or English.",
+             "action": "What to use until then"}
+    return [t | later if t["url"] == "advisor" else t for t in TOOLS]
+
+
+def page_size(normal):
+    return 1000 if settings.STATIC_SITE else normal
+
+
+def application_email(item):
+    """The questions of the application form, for the GitHub Pages copy."""
+    lines = ["Name:", "Phone:", "Address:", "College or workplace:", "Field of study:", "Current level:",
+             *(["Lab theme:"] if item.kind == "lab" else []), "Skills:", "Why I want to join:",
+             "When I can start and hours a week:", "",
+             "My CV is attached. NCAICR may keep these details to assess my application and contact me about it."]
+    return "\n".join(lines)
+
+
 def home(request):
     month = timezone.localdate().month
     place = agri.get_place("itahari")
     return render(request, "public/home.html", {
-        "tools": TOOLS, "place": place, "month_name": f"{timezone.localdate():%B}",
+        "tools": tools_for_page(), "place": place,
+        "tool_data": agri.browser_data("places") if settings.STATIC_SITE else None, "month_name": f"{timezone.localdate():%B}",
         "rain_now": place["rain"][month - 1], "chart": normal_rain_chart(place, month - 1),
         "focus": FocusArea.objects.public(),
         "projects": Project.objects.public()[:3],
@@ -91,7 +115,7 @@ def news(request):
     query = request.GET.get("q", "").strip()[:80]
     if query:
         rows = rows.filter(Q(title__icontains=query) | Q(body__icontains=query))
-    page = Paginator(rows, 9).get_page(request.GET.get("page"))
+    page = Paginator(rows, page_size(9)).get_page(request.GET.get("page"))
     return render(request, "public/news.html", {"page": page, "query": query})
 
 
@@ -116,12 +140,15 @@ def resources(request):
 
 
 def gallery(request):
-    page = Paginator(GalleryPhoto.objects.public(), 24).get_page(request.GET.get("page"))
+    page = Paginator(GalleryPhoto.objects.public(), page_size(24)).get_page(request.GET.get("page"))
     return render(request, "public/gallery.html", {"page": page})
 
 
 def page(request, slug):
-    return render(request, "public/page.html", {"item": get_object_or_404(visible(request, Page), slug=slug)})
+    item = get_object_or_404(visible(request, Page), slug=slug)
+    if settings.STATIC_SITE and slug == "privacy":
+        item.body = STATIC_PRIVACY
+    return render(request, "public/page.html", {"item": item})
 
 
 def lab(request):
@@ -156,7 +183,9 @@ def opening(request, slug):
             )
             request.session["applied"] = saved.reference
             return redirect("applied")
-    return render(request, "public/opening.html", {"item": item, "form": form})
+    return render(request, "public/opening.html", {
+        "item": item, "form": form, "themes": LabTheme.objects.public(), "mail_body": application_email(item),
+    })
 
 
 def applied(request):

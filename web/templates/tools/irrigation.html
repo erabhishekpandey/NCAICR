@@ -3,7 +3,7 @@
 {% block description %}How much water your crop needs this month in Nepal, and how long to run your pump.{% endblock %}
 {% block main %}
 <div class="title"><div class="wrap"><a class="crumb" href="{% url 'tools' %}">Farming tools</a><h1>Irrigation planner</h1><p>Based on normal weather for the month. After good rain you need less, in a hot dry week more.</p></div></div>
-<div class="section wrap tool"><form class="form" data-rice>{% for field in form %}{% include "_field.html" %}{% endfor %}<button class="btn">Calculate</button></form>
+<div class="section wrap tool"><form class="form" data-rice{% if static_site %} data-tool="irrigation"{% endif %}>{% for field in form %}{% include "_field.html" %}{% endfor %}<button class="btn">Calculate</button></form>
 {% if result %}<div class="answer">{% if result.net > 0.05 %}<h2>Water to apply</h2><dl class="big"><div><dt>Each week</dt><dd>{{ result.litres_week|floatformat:"0g" }} <small>litres</small></dd></div>{% if result.pump_hours_week is not None %}<div><dt>Pump time each week</dt><dd>{{ result.pump_hours_week|floatformat:1 }} <small>hours</small></dd></div>{% endif %}<div><dt>Depth a day</dt><dd>{{ result.gross|floatformat:1 }} <small>mm</small></dd></div></dl>
 <p>Split this over the week. Water sandy soil little and often, and clay soil less often. Push a stick or your finger 10 cm into the soil first: if it is still moist, wait.</p>
 <p><a href="{% url 'solar' %}?litres={{ result.litres_day|floatformat:'0u' }}">Size a solar pump for this</a></p>

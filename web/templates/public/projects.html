@@ -3,6 +3,6 @@
 {% block main %}
 <div class="title"><div class="wrap"><h1>Projects</h1><p>Proposed projects are ideas we want to run with partners. If one fits your community, farm or research, get in touch.</p></div></div>
 <div class="section wrap">
-{% if statuses|length > 1 %}<nav class="tabs" aria-label="Project status"><a href="{% url 'projects' %}"{% if not status %} aria-current="true"{% endif %}>All</a>{% for v, label in statuses %}<a href="?status={{ v }}"{% if status == v %} aria-current="true"{% endif %}>{{ label }}</a>{% endfor %}</nav>{% endif %}
+{% if statuses|length > 1 and not static_site %}<nav class="tabs" aria-label="Project status"><a href="{% url 'projects' %}"{% if not status %} aria-current="true"{% endif %}>All</a>{% for v, label in statuses %}<a href="?status={{ v }}"{% if status == v %} aria-current="true"{% endif %}>{{ label }}</a>{% endfor %}</nav>{% endif %}
 {% if projects %}<div class="cards">{% for item in projects %}{% include "public/_card.html" %}{% endfor %}</div>{% else %}<p class="empty">No projects are listed yet.</p>{% endif %}
 </div>{% endblock %}

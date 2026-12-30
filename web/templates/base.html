@@ -11,7 +11,8 @@
 <meta name="theme-color" content="#0d3b25">
 <link rel="icon" href="{% static 'favicon.png' %}">
 <link rel="stylesheet" href="{% static 'site.css' %}">
-<script defer src="{% static 'site.js' %}"></script>
+<script defer src="{% static 'site.js' %}"></script>{% if static_site %}
+<script defer src="{% static 'pages.js' %}"></script>{% endif %}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -49,7 +50,7 @@
     <div><h2>Organisation</h2><ul>
       <li><a href="{% url 'about' %}">About us</a></li><li><a href="{% url 'opportunities' %}">Internships</a></li>
       {% for page in footer_pages %}<li><a href="{{ page.get_absolute_url }}">{{ page.title }}</a></li>{% endfor %}
-      <li><a href="{% url 'panel_home' %}">Staff login</a></li></ul></div>
+      {% if not static_site %}<li><a href="{% url 'panel_home' %}">Staff login</a></li>{% endif %}</ul></div>
     <div><h2>Contact</h2><ul>
       <li>{{ site.address }}</li><li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
       {% if site.phone %}<li><a href="tel:{{ site.phone|cut:' ' }}">{{ site.phone }}</a></li>{% endif %}
@@ -57,4 +58,5 @@
   </div>
   <div class="end"><span>© {{ year }} {{ site.short_name }}</span><span>Registered non-profit, Nepal</span></div>
 </div></footer>
-</body></html>
+{% if tool_data %}{{ tool_data|json_script:'tool-data' }}
+{% endif %}</body></html>

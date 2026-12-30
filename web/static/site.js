@@ -31,7 +31,7 @@ document.querySelectorAll('form[data-busy]').forEach(form => {
 });
 
 // Chart values on hover, tap or keyboard focus.
-document.querySelectorAll('.chart').forEach(chart => {
+function bindChart(chart) {
   const svg = chart.querySelector('svg');
   const tip = document.createElement('div');
   tip.className = 'tip';
@@ -50,7 +50,8 @@ document.querySelectorAll('.chart').forEach(chart => {
     mark.addEventListener('pointerleave', () => { tip.hidden = true; });
     mark.addEventListener('blur', () => { tip.hidden = true; });
   });
-});
+}
+document.querySelectorAll('.chart').forEach(bindChart);
 
 document.querySelectorAll('[data-example]').forEach(button =>
   button.addEventListener('click', () => {
@@ -78,9 +79,11 @@ if (water) {
   sync();
 }
 // On a phone, start the crop calendar at the current month.
-const calendar = document.querySelector('.calendar');
-if (calendar) {
+function scrollCalendar() {
+  const calendar = document.querySelector('.calendar');
+  if (!calendar) return;
   const now = calendar.querySelector('th.now');
   const first = calendar.querySelector('th');
   calendar.parentElement.scrollLeft = now.offsetLeft - first.offsetWidth - now.offsetWidth;
 }
+scrollCalendar();

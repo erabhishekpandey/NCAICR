@@ -10,7 +10,13 @@
 {% if item.support %}<div><dt>Pay or support</dt><dd>{{ item.support }}</dd></div>{% endif %}
 <div><dt>Deadline</dt><dd>{% if item.deadline %}{{ item.deadline|date:"j F Y" }}{% else %}Open all year{% endif %}</dd></div></dl></div>
 <section class="section wash" id="apply"><div class="wrap"><div class="narrow">
-{% if item.is_open %}<div class="head"><h2>Your application</h2></div>
+{% if item.is_open and static_site %}<div class="head"><h2>Apply by email</h2></div>
+<div class="prose"><p>Send one email to <a href="mailto:{{ site.email }}">{{ site.email }}</a>. Attach your CV as a PDF or Word file, and include:</p>
+<ul><li>your name, phone number and address</li><li>your college or workplace, field of study and level</li>{% if item.kind == 'lab' %}<li>the lab theme you choose: {% for t in themes %}{{ t.title }}{% if not forloop.last %}; {% endif %}{% endfor %}</li>{% endif %}<li>your skills, for example field work, lab methods, Python, GIS, writing or languages</li><li>why you want to join and what you want to learn or contribute</li><li>when you can start, and how many hours a week you have</li></ul>
+<p>The buttons below open an email with these questions already in it. Remember to attach your CV.</p>
+{% include "public/_mail.html" with body=mail_body subject=item.title %}
+<p class="small"><a href="/pages/privacy/">How we use your information</a></p></div>
+{% elif item.is_open %}<div class="head"><h2>Your application</h2></div>
 <form method="post" enctype="multipart/form-data" class="form" action="#apply" data-busy="Sending…">{% include "_spam.html" %}
 {% for field in form.visible_main %}{% if field.name == 'skills' or field.name == 'motivation' or field.name == 'theme' or field.name == 'availability' or field.name == 'link' %}{% include "_field.html" with wide=1 %}{% else %}{% include "_field.html" %}{% endif %}{% endfor %}
 <div class="wide"><div class="check">{{ form.consent }}<label for="{{ form.consent.id_for_label }}">{{ form.consent.label }}</label></div>{% for e in form.consent.errors %}<span class="error">{{ e }}</span>{% endfor %}<p class="small muted"><a href="/pages/privacy/">How we use your information</a></p></div>

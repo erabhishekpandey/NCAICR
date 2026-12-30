@@ -5,7 +5,7 @@
 <section class="hero"><div class="wrap">
   <div><h1>{{ site.headline }}</h1><p>{{ site.intro }}</p>
     <div class="actions"><a class="btn" href="{% url 'tools' %}">Use the farming tools</a><a class="btn plain" href="{% url 'opportunities' %}">Join us</a></div></div>
-  <div class="panel"><h2>Normal rainfall in {{ month_name }}, {{ place.name }}</h2>
+  <div class="panel" id="rain-now"><h2>Normal rainfall in {{ month_name }}, {{ place.name }}</h2>
     <div class="figure-line">{{ rain_now|floatformat }} mm</div>
     {{ chart }}
     <p>Monthly averages for 1991–2020 from the Department of Hydrology and Meteorology. <a href="{% url 'climate' %}">See the outlook for your area</a></p></div>
@@ -23,7 +23,7 @@
   <div class="pairs">{% for f in focus %}<div><h3>{{ f.title }}</h3><p>{{ f.text }}</p></div>{% endfor %}</div>
 </div></section>{% endif %}
 {% if openings %}<section class="section wash"><div class="wrap join">
-  <div><h2>Work and learn with us</h2><p class="muted">We are building our first team of interns, researchers and volunteers. Apply online in about ten minutes.</p></div>
+  <div><h2>Work and learn with us</h2><p class="muted">We are building our first team of interns, researchers and volunteers. Apply {% if static_site %}by email{% else %}online in about ten minutes{% endif %}.</p></div>
   {% include "public/_openings.html" %}
 </div></section>{% endif %}
 {% if events %}<section class="section"><div class="wrap"><div class="head"><h2>Coming up</h2><a href="{% url 'events' %}">All events</a></div>

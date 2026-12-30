@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fertiliser calculator | NCAICR</title>
+<meta name="description" content="Work out kilos of urea, DAP and potash for your ropani, kattha or bigha.">
+<meta property="og:title" content="Nepal Centre for Agricultural Innovation and Climate Resilience">
+<meta property="og:site_name" content="NCAICR">
+<meta property="og:image" content="https://erabhishekpandey.github.io/NCAICR/static/emblem.png">
+<meta name="theme-color" content="#0d3b25">
+<link rel="icon" href="../../static/favicon.png">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+<script defer src="../../static/pages.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="../../"><img src="../../static/emblem.png" alt="" width="52" height="52">NCAICR</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Main">
+    
+    <a href="../../about/">About</a>
+    <a href="../../team/">Team</a>
+    <a href="../../projects/">Projects</a>
+    <a href="../../tools/" aria-current="page">Farming tools</a>
+    <a href="../../lab/">Research lab</a>
+    <a href="../../news/">News</a>
+    <a href="../../opportunities/">Join us</a>
+    <a class="btn" href="../../contact/">Contact</a>
+    
+  </nav>
+</div></header>
+<main id="main">
+
+
+<div class="title"><div class="wrap"><a class="crumb" href="../../tools/">Farming tools</a><h1>Fertiliser calculator</h1><p>A soil test gives the best dose. If you have one, choose “Another crop or my soil test” and enter its figures.</p></div></div>
+<div class="section wrap tool"><form class="form" data-custom-crop data-tool="fertiliser"><div class="field">
+  <label for="id_crop">Crop</label>
+  
+  <select name="crop" id="id_crop">
+  <option value="rice-irrigated">Rice, irrigated</option>
+
+  <option value="rice-rainfed">Rice, rainfed</option>
+
+  <option value="wheat-hill">Wheat, mid-hills</option>
+
+  <option value="potato">Potato</option>
+
+  <option value="lentil">Lentil</option>
+
+  <option value="custom">Another crop or my soil test</option>
+
+</select>
+  
+  
+</div>
+<div class="field">
+  <label for="id_area">Land area</label>
+  
+  <input type="number" name="area" value="10" min="0.01" max="100000" step="any" required id="id_area">
+  
+  
+</div>
+<div class="field">
+  <label for="id_unit">Unit</label>
+  
+  <select name="unit" id="id_unit">
+  <option value="ropani">Ropani</option>
+
+  <option value="aana">Aana</option>
+
+  <option value="bigha">Bigha</option>
+
+  <option value="kattha" selected>Kattha</option>
+
+  <option value="dhur">Dhur</option>
+
+  <option value="hectare">Hectare</option>
+
+  <option value="sqm">Square metre</option>
+
+</select>
+  
+  
+</div>
+<div class="field">
+  <label for="id_n">Nitrogen, N (kg/ha)</label>
+  
+  <input type="number" name="n" min="0" max="500" step="any" id="id_n">
+  
+  
+</div>
+<div class="field">
+  <label for="id_p">Phosphorus, P₂O₅ (kg/ha)</label>
+  
+  <input type="number" name="p" min="0" max="500" step="any" id="id_p">
+  
+  
+</div>
+<div class="field">
+  <label for="id_k">Potash, K₂O (kg/ha)</label>
+  
+  <input type="number" name="k" min="0" max="500" step="any" id="id_k">
+  
+  
+</div>
+<button class="btn">Calculate</button></form>
+<div class="answer"><h2>Doses we use</h2><div class="scroll"><table><thead><tr><th>Crop</th><th class="num">N</th><th class="num">P₂O₅</th><th class="num">K₂O</th></tr></thead><tr><td>Rice, irrigated<br><a class="small" href="https://krishipatrika.com/2021/05/21550/">Krishi Patrika, rice nutrient management</a></td><td class="num">100</td><td class="num">30</td><td class="num">30</td></tr><tr><td>Rice, rainfed<br><a class="small" href="https://krishipatrika.com/2021/05/21550/">Krishi Patrika, rice nutrient management</a></td><td class="num">60</td><td class="num">20</td><td class="num">20</td></tr><tr><td>Wheat, mid-hills<br><a class="small" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8794114">Field study in the mid-hills of Nepal</a></td><td class="num">125</td><td class="num">25</td><td class="num">50</td></tr><tr><td>Potato<br><a class="small" href="https://www.sciencedirect.com/science/article/pii/S2405844024106329">Trials at Khumaltar and Bajhang</a></td><td class="num">100</td><td class="num">100</td><td class="num">60</td></tr><tr><td>Lentil<br><a class="small" href="https://nepjol.info/index.php/AJN/article/view/70896/54083">Relay lentil trials in the Terai</a></td><td class="num">20</td><td class="num">40</td><td class="num">20</td></tr></table></div>
+<p class="muted">Kilos per hectare. In 2023 the National Soil Science Research Centre issued <a href="https://narc.gov.np/?p=5290">new doses</a> for rice, wheat and maize that differ by region and irrigation. Ask your agriculture section for the one for your area.</p></div>
+</div>
+</main>
+<footer><div class="wrap">
+  <div class="cols">
+    <div>
+      <a class="brand" href="../../"><img src="../../static/emblem.png" alt="" width="52" height="52">NCAICR</a>
+      <p>Nepal Centre for Agricultural Innovation and Climate Resilience</p><p lang="ne">नेपाल कृषि नवप्रवर्तन तथा जलवायु उत्थानशील केन्द्र</p>
+    </div>
+    <div><h2>Our work</h2><ul>
+      <li><a href="../../projects/">Projects</a></li><li><a href="../../tools/">Farming tools</a></li>
+      <li><a href="../../resources/">Resources</a></li><li><a href="../../events/">Events</a></li>
+      <li><a href="../../gallery/">Photos</a></li></ul></div>
+    <div><h2>Organisation</h2><ul>
+      <li><a href="../../about/">About us</a></li><li><a href="../../opportunities/">Internships</a></li>
+      <li><a href="../../pages/privacy/">Privacy</a></li>
+      </ul></div>
+    <div><h2>Contact</h2><ul>
+      <li>Itahari-05, Sunsari, Koshi Province, Nepal</li><li><a href="mailto:ncaicr.org@gmail.com">ncaicr.org@gmail.com</a></li>
+      <li><a href="tel:+9779843708569">+977 9843708569</a></li>
+      </ul></div>
+  </div>
+  <div class="end"><span>© 2026 NCAICR</span><span>Registered non-profit, Nepal</span></div>
+</div></footer>
+<script id="tool-data" type="application/json">{"units": {"ropani": ["Ropani", 508.72], "aana": ["Aana", 31.795], "bigha": ["Bigha", 6772.63], "kattha": ["Kattha", 338.6315], "dhur": ["Dhur", 16.931575], "hectare": ["Hectare", 10000.0], "sqm": ["Square metre", 1.0]}, "doses": {"rice-irrigated": ["Rice, irrigated", 100, 30, 30, "Krishi Patrika, rice nutrient management", "https://krishipatrika.com/2021/05/21550/"], "rice-rainfed": ["Rice, rainfed", 60, 20, 20, "Krishi Patrika, rice nutrient management", "https://krishipatrika.com/2021/05/21550/"], "wheat-hill": ["Wheat, mid-hills", 125, 25, 50, "Field study in the mid-hills of Nepal", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8794114"], "potato": ["Potato", 100, 100, 60, "Trials at Khumaltar and Bajhang", "https://www.sciencedirect.com/science/article/pii/S2405844024106329"], "lentil": ["Lentil", 20, 40, 20, "Relay lentil trials in the Terai", "https://nepjol.info/index.php/AJN/article/view/70896/54083"]}}</script>
+</body></html>

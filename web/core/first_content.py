@@ -290,6 +290,27 @@ to stop spam. There are no advertising or tracking cookies.
 
 Write to ncaicr.org@gmail.com with any question about your information."""
 
+STATIC_PRIVACY = """This version of the website has no forms, accounts or advertising, and we set no cookies.
+
+## Applications and messages
+
+You apply and write to us by email. We keep your email and CV to answer you and assess your application. Only NCAICR \
+staff who handle applications read them. We don't sell them or share them for advertising. Ask us at any time to correct or \
+delete them.
+
+## Farming tools
+
+The calculators run in your own browser, and what you enter stays there. The climate page asks the weather service \
+Open-Meteo for the forecast of the weather station you choose, so Open-Meteo sees your internet address.
+
+## Hosting
+
+GitHub hosts this website and may record visitors' internet addresses for security.
+
+## Contact
+
+Write to ncaicr.org@gmail.com with any question about your information."""
+
 ROWS = [
     (m.FocusArea, [{"title": t, "text": x} for t, x in FOCUS]),
     (m.Project, PROJECTS),
