@@ -25,7 +25,7 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         parser.add_argument("--url", required=True, help="The address, such as https://name.github.io/REPO/")
-        parser.add_argument("--out", type=Path, default=settings.REPO_DIR)
+        parser.add_argument("--out", type=Path, default=settings.REPO_DIR / "docs")
 
     def handle(self, url, out, **options):
         self.url, self.out, self.written = url.rstrip("/") + "/", out, []
@@ -66,6 +66,7 @@ class Command(BaseCommand):
         self.save("sitemap.xml", sitemap.replace("http://localhost/", self.url).encode())
         for path in pages:
             self.save(f"{path[1:]}index.html", self.html(path))
+        self.save(".nojekyll", b"")  # publish the files as they are
         self.save("404.html", self.html("/no-such-page/", 404))
         for name in STATIC_FILES:
             self.save(f"static/{name}", Path(finders.find(name)).read_bytes())
