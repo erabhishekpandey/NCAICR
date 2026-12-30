@@ -42,7 +42,7 @@ work and is never shared among members.""",
 }
 
 TEAM = [
-    ("Er. Shree Hari Poudel", "President", "committee", "shree-hari.webp"),
+    ("Er. Shree Hari Poudel", "President", "committee", "shree-hari-poudel.webp"),
     ("Niru Khatiwada", "Vice President", "committee", "niru.webp"),
     ("Niroj Thapa", "Secretary", "committee", "niroj.webp"),
     ("Anil Pandey", "Treasurer", "committee", "anil.webp"),
